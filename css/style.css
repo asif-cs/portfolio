@@ -191,7 +191,7 @@ figcaption { color: var(--soft); margin-top: 8px; }
 .skills h3 { padding-bottom: 12px; border-bottom: 3px solid var(--ink); }
 .skills li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
 .skills li b { font-weight: 500; }
-.skills li span { display: flex; flex-direction: column; text-align: right; font-size: .94rem; color: var(--soft); }
+.skills li span { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; text-align: right; font-size: .94rem; color: var(--soft); }
 
 /* Contact */
 .contact { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px clamp(24px, 5vw, 80px); max-width: none; margin-top: clamp(40px, 5vw, 72px); padding-block: clamp(48px, 7vw, 104px); padding-inline: max(var(--pad), calc((100vw - 1280px) / 2)); background: var(--yellow); }

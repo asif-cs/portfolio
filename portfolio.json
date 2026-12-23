@@ -42,12 +42,14 @@
       {
         "id": "hack-camp",
         "title": "Hack Camp secure communications app",
-        "summary": "An internal communications dashboard with live data, arranged by drag and drop.",
+        "summary": "Build slides in the browser and play them on office screens. It began in 2022 as a university project for Morson Group, and I’ve kept developing it since.",
         "points": [
-          "Designed the wireframes and prototypes, and presented them in client demonstrations.",
-          "Restricted access controls and user authentication."
+          "Visual slide editor, live data from APIs, and separate slides for each screen.",
+          "Hashed passwords, CSRF protection, login throttling, and sanitised content on public screens.",
+          "Automated tests that run against temporary data.",
+          "Presented the original wireframes and prototypes in client demonstrations."
         ],
-        "tags": ["Web app", "Real-time", "Prototyping"],
+        "tags": ["PHP", "JavaScript", "SQLite"],
         "links": [{ "name": "Source code", "url": "https://github.com/asif-cs/morson-dashboard" }, { "name": "Case study", "url": "#" }],
         "demo": "board",
         "demoHint": "Drag a tile by its title, or focus one and use the arrow keys.",
