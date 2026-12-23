@@ -12,7 +12,7 @@
     "email": "asifrabnawaz@gmail.com",
     "socials": [
       { "name": "LinkedIn", "url": "https://linkedin.com/in/muhammad-asif-rabnawaz" },
-      { "name": "GitHub", "url": "#" },
+      { "name": "GitHub", "url": "https://github.com/asif-cs" },
       { "name": "X", "url": "#" }
     ]
   },
@@ -48,7 +48,7 @@
           "Restricted access controls and user authentication."
         ],
         "tags": ["Web app", "Real-time", "Prototyping"],
-        "links": [{ "name": "Source code", "url": "#" }, { "name": "Case study", "url": "#" }],
+        "links": [{ "name": "Source code", "url": "https://github.com/asif-cs/morson-dashboard" }, { "name": "Case study", "url": "#" }],
         "demo": "board",
         "demoHint": "Drag a tile by its title, or focus one and use the arrow keys.",
         "media": [
