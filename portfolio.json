@@ -29,13 +29,13 @@
     "I work in Python, Java, JavaScript, PHP and SQL. I’d like to bring that to a team that ships real products, and keep learning while I’m there."
   ],
   "projects": {
-    "title": "Projects",
-    "intro": "The first project has real footage. The others come with small working models I made for this page, using sample data. Try them.",
+    "title": "More projects",
+    "intro": "Each project below has a small working model that I made for this page, using sample data. Try them.",
     "items": [
       {
         "id": "hack-camp",
-        "title": "Hack Camp secure communications app",
-        "summary": "Build slides in the browser and play them on office screens. It began in 2022 as a university project for Morson Group, and I’ve kept developing it since.",
+        "title": "Hack Camp",
+        "summary": "A secure communications app that began in 2022 as a university project for Morson Group. I’ve kept developing it since.",
         "points": [
           "Visual slide editor, live data from APIs, and separate slides for each screen.",
           "Hashed passwords, CSRF protection, login throttling, and sanitised content on public screens.",
@@ -49,23 +49,40 @@
         ],
         "links": [
           {
-            "name": "Source code",
-            "url": "https://github.com/asif-cs/morson-dashboard"
+            "name": "Read the case study",
+            "url": "hack-camp.html"
           },
           {
-            "name": "Case study",
-            "url": "#"
+            "name": "Source code",
+            "url": "https://github.com/asif-cs/morson-dashboard"
           }
         ],
-        "media": [
+        "media": [],
+        "lead": "Build slides in the browser. Play them on office screens.",
+        "editor": {
+          "src": "media/img/hack-camp-editor.webp",
+          "small": "media/img/hack-camp-editor-1100.webp",
+          "alt": "The slide editor: a slide called This week on site with three key figures and a bar chart. The first figure is selected, with a formatting toolbar above it."
+        },
+        "screens": [
           {
-            "type": "video",
-            "src": "media/vid/morson_demo.mp4",
-            "poster": "media/img/morson-poster.webp",
-            "alt": "Screen recording of the Morson dashboard cycling through slides of charts and key figures.",
-            "caption": "Screen recording of the dashboard."
+            "src": "media/img/hack-camp-screen-3.webp",
+            "alt": "A line chart showing meeting rooms are busiest on Wednesday"
+          },
+          {
+            "src": "media/img/hack-camp-screen-4.webp",
+            "alt": "Fire drill instructions in two columns"
+          },
+          {
+            "src": "media/img/hack-camp-screen-1.webp",
+            "alt": "Three key figures and a bar chart of visitors by day"
+          },
+          {
+            "src": "media/img/hack-camp-screen-2.webp",
+            "alt": "A welcome message: Good morning"
           }
-        ]
+        ],
+        "caption": "The real app, running on sample data."
       },
       {
         "id": "collabocraft",
@@ -299,5 +316,9 @@
   "contact": {
     "title": "Let’s talk",
     "intro": "I’m open to roles, new projects and ideas. LinkedIn is the best place to reach me."
+  },
+  "attack": {
+    "title": "Try to get a script onto the screen",
+    "intro": "Anyone in the building can see these slides, so Hack Camp cleans everything before showing it. This is a JavaScript port of its PHP sanitiser. Attack it."
   }
 }

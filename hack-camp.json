@@ -1,0 +1,159 @@
+{
+  "title": "Hack Camp",
+  "headline": "Slides for office screens, safe to leave running",
+  "description": "Case study of Hack Camp: a PHP and SQLite app for building slides in the browser and playing them on office screens, and how it protects the screens everyone can see.",
+  "summary": "An editor for building slides, and a player that shows them on any screen with a browser. PHP and SQLite, with no build step and no internet needed at runtime.",
+  "repo": "https://github.com/asif-cs/morson-dashboard",
+  "facts": [
+    [
+      "Started",
+      "2022, as a university project for Morson Group"
+    ],
+    [
+      "First team",
+      "Five people. I was Scrum Master"
+    ],
+    [
+      "Since then",
+      "I’ve upgraded it step by step"
+    ],
+    [
+      "Built with",
+      "PHP, JavaScript, SQLite"
+    ]
+  ],
+  "path": {
+    "title": "From the editor to the wall",
+    "intro": "A screen in reception needs no login, so everything has to be safe before it gets there.",
+    "steps": [
+      [
+        "Edit",
+        "Drag, type and connect live figures. Each finished change is one undo step.",
+        "assets/js/core/app-state.js"
+      ],
+      [
+        "Clean",
+        "The server rebuilds the slide from an allowlist of tags, styles and addresses.",
+        "app/Sanitizer.php"
+      ],
+      [
+        "Store",
+        "SQLite keeps the slide with a revision number, so an outdated save is refused.",
+        "app/SlideRepository.php"
+      ],
+      [
+        "Fill",
+        "The server fetches live data and puts finished values into the slide.",
+        "app/LiveData.php"
+      ],
+      [
+        "Play",
+        "Screens check for edits every 15 seconds, and keep playing if the server goes away.",
+        "assets/js/dashboard/player.js"
+      ]
+    ]
+  },
+  "conflict": {
+    "title": "Two people, one slide",
+    "intro": "Both computers opened the same slide. Save on one, then on the other. The app refuses the outdated copy and asks which to keep, so nobody’s work disappears without a word."
+  },
+  "threats": {
+    "title": "What could go wrong, and what the code does",
+    "items": [
+      [
+        "Someone guesses passwords",
+        "Ten failed attempts from one address and it has to wait 15 minutes.",
+        "app/Auth.php"
+      ],
+      [
+        "Someone downloads the database",
+        "The data, code and test folders are blocked from the web, and the tests request them to make sure.",
+        "tests/run.php"
+      ],
+      [
+        "A signed-in laptop goes missing",
+        "Changing the password signs out every other session.",
+        "app/Auth.php"
+      ],
+      [
+        "Another site submits a form as you",
+        "Every action needs a CSRF token, and the session cookie is SameSite Strict.",
+        "app/Router.php"
+      ],
+      [
+        "An API key leaks to a screen",
+        "Only the server uses keys. Screens get finished values, and the editor is told only that a key exists.",
+        "app/LiveData.php"
+      ],
+      [
+        "A saved key is sent to a different server",
+        "Change the server and you must type the key again. Redirects are not followed.",
+        "app/JsonApi.php"
+      ],
+      [
+        "An uploaded picture carries code",
+        "PHP posing as an image is refused, and so are SVGs with active content.",
+        "app/MediaLibrary.php"
+      ],
+      [
+        "The live data goes down",
+        "Charts and figures keep their last values, and the Slides page shows a warning.",
+        "app/LiveData.php"
+      ]
+    ]
+  },
+  "tests": {
+    "title": "{n} checks, all passing",
+    "intro": "One square per check. The suite starts its own server on temporary data and sends it real requests, hostile ones included. Last run on 23 December 2026.",
+    "groups": [
+      [
+        "Live data",
+        51
+      ],
+      [
+        "Slides",
+        24
+      ],
+      [
+        "Separate screens",
+        13
+      ],
+      [
+        "Access control",
+        12
+      ],
+      [
+        "What screens see",
+        10
+      ],
+      [
+        "Backup and cleanup",
+        9
+      ],
+      [
+        "Passwords and throttling",
+        8
+      ],
+      [
+        "Images",
+        7
+      ],
+      [
+        "First run and sign-in",
+        6
+      ],
+      [
+        "Settings",
+        3
+      ]
+    ]
+  },
+  "origin": {
+    "title": "Where it started",
+    "text": [
+      "The first version was an editable slideshow with live data. I led a team of five through three sprints and four client demonstrations between December 2022 and January 2023.",
+      "The recording shows an earlier version playing sample slides."
+    ],
+    "limit": "One limit to know about: slideshow links need no login, so anyone who can reach the address can watch. Hidden and scheduled slides are never sent to them."
+  }
+}

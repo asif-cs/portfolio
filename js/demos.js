@@ -74,13 +74,13 @@
         ctx.clearRect(0, 0, w, h);
         for (const r of rows) dot(r.x * w, r.y * h, 1.7, '#ffffff80');
         const X = at.x * w, Y = at.y * h;
-        ctx.strokeStyle = '#8aa5ff'; ctx.lineWidth = 1.5;
+        ctx.strokeStyle = '#93aaff'; ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.arc(X, Y, best[4].d + 7, 0, 7); ctx.stroke();
         for (const { r } of best) {
           ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(r.x * w, r.y * h); ctx.stroke();
-          dot(r.x * w, r.y * h, 4.5, '#8aa5ff');
+          dot(r.x * w, r.y * h, 4.5, '#93aaff');
         }
-        dot(X, Y, 7, '#101114'); dot(X, Y, 4, '#fff');
+        dot(X, Y, 7, '#1b1c19'); dot(X, Y, 4, '#fff');
         near.replaceChildren(...best.map(({ r }) => {
           const li = el('li');
           li.append(el('b', `Charger ${r.id}`), el('span', `${r.kw} kW`), el('span', `£${(r.price / 100).toFixed(2)}/hour`));
@@ -169,6 +169,30 @@
       };
       input.addEventListener('input', paint);
       paint();
+    },
+
+    /* Hack Camp: a save must name the revision it started from. */
+    conflict(box) {
+      const store = { text: 'Fire drill at 11:00', rev: 4 };
+      const shown = box.querySelector('[data-stored]'), rev = box.querySelector('[data-rev]');
+      const sync = () => { shown.textContent = store.text; rev.textContent = `Revision ${store.rev}`; };
+      for (const desk of box.querySelectorAll('[data-desk]')) {
+        const input = desk.querySelector('input'), save = desk.querySelector('[data-save]'), ask = desk.querySelector('[data-ask]'), say = desk.querySelector('[data-say]');
+        let opened = store.rev;
+        const settle = text => { ask.hidden = true; save.hidden = false; say.textContent = text; say.className = ''; };
+        const write = () => { store.text = input.value; opened = ++store.rev; sync(); settle(`Saved as revision ${opened}`); };
+        save.addEventListener('click', () => {
+          if (opened === store.rev) return write();
+          say.textContent = `Refused. You opened revision ${opened}, and it is now ${store.rev}.`;
+          say.className = 'no';
+          ask.hidden = false; save.hidden = true;
+          ask.querySelector('button').focus();
+        });
+        desk.querySelector('[data-mine]').addEventListener('click', () => { write(); save.focus(); });
+        desk.querySelector('[data-theirs]').addEventListener('click', () => { input.value = store.text; opened = store.rev; settle(`Loaded revision ${opened}`); save.focus(); });
+        settle(`Opened revision ${opened}`);
+      }
+      sync();
     },
 
     /* First portfolio: the page reflows with container queries. */
