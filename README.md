@@ -15,4 +15,5 @@ To publish, upload `index.html`, `css/`, `js/`, `fonts/` and the images the page
 - **siteUrl:** set this to your domain so shared links show a preview image.
 - **CV:** printing the page, or "Print my CV", produces a CV layout.
 - **Security policy:** the page only runs its own files. Adding analytics or an embed means changing `csp` in `build.mjs`.
-- **Project models:** markup is in `build.mjs`, behaviour in `js/demos.js`. The font is Atkinson Hyperlegible Next (SIL Open Font Licence).
+- **Contact:** visitors reach you through the links in `socials`. To show an email button, add `"email"` to `personalInfo`.
+- **Project models:** markup is in `build.mjs`, behaviour in `js/demos.js`. The font is Geist (SIL Open Font Licence).

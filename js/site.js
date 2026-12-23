@@ -27,28 +27,4 @@
   links.forEach(a => spy.observe($(a.hash)));
 
   $('[data-print]').addEventListener('click', () => print());
-
-  /* Contact */
-  const copy = $('[data-copy]');
-  copy.addEventListener('click', async () => {
-    const label = copy.textContent;
-    try {
-      await navigator.clipboard.writeText(copy.dataset.copy);
-      copy.textContent = 'Address copied';
-    } catch {
-      getSelection().selectAllChildren($('.mail a'));
-      copy.textContent = 'Press Ctrl or ⌘ + C';
-    }
-    copy.disabled = true;
-    setTimeout(() => { copy.textContent = label; copy.disabled = false; }, 2000);
-  });
-
-  const form = $('#contact-form');
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const body = encodeURIComponent(form.message.value);
-    location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent('Hello from your portfolio')}&body=${body}`;
-    // The text stays put, in case no email app is set up.
-    form.querySelector('[role=status]').textContent = 'Nothing opened? Copy the address and send your message from there.';
-  });
 }

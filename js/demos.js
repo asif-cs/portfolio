@@ -1,4 +1,4 @@
-// One small working model per project. Each gets its own element and touches nothing else.
+// Small working models of the projects. Each gets its own element and touches nothing else.
 {
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const el = (tag, text, cls) => {
@@ -49,72 +49,6 @@
       paint();
     },
 
-    /* Hack Camp: drag to rearrange, with live tiles. */
-    board(box, onScreen) {
-      const list = box.querySelector('[data-tiles]'), say = box.querySelector('[data-say]');
-      const tiles = () => [...list.children];
-      const swap = (a, b) => {
-        const before = new Map(tiles().map(t => [t, t.getBoundingClientRect()]));
-        const mark = document.createComment('');
-        a.replaceWith(mark); b.replaceWith(a); mark.replaceWith(b);
-        if (!calm.matches) for (const t of tiles()) {
-          if (t.classList.contains('held')) continue;
-          const o = before.get(t), n = t.getBoundingClientRect();
-          t.animate([{ transform: `translate(${o.x - n.x}px,${o.y - n.y}px)` }, { transform: 'none' }], { duration: 220, easing: 'ease-out' });
-        }
-      };
-      let held = null, grab = null;
-      const place = e => {
-        held.style.transform = '';
-        const r = held.getBoundingClientRect();
-        held.style.transform = `translate(${e.clientX - grab.x - r.x}px,${e.clientY - grab.y - r.y}px) scale(1.03)`;
-      };
-      list.addEventListener('pointerdown', e => {
-        const t = e.target.closest('li');
-        if (!t || e.button) return;
-        // On touch only the title row drags, so the page still scrolls over the tiles.
-        if (e.pointerType !== 'mouse' && !e.target.closest('b')) return;
-        const r = t.getBoundingClientRect();
-        held = t; grab = { x: e.clientX - r.x, y: e.clientY - r.y };
-        t.classList.add('held');
-      });
-      addEventListener('pointermove', e => {
-        if (!held) return;
-        const over = tiles().find(t => {
-          if (t === held || t.getAnimations().length) return false;
-          const r = t.getBoundingClientRect();
-          return e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom;
-        });
-        if (over) swap(held, over);
-        place(e);
-      });
-      const drop = () => {
-        if (!held) return;
-        held.classList.remove('held'); held.style.transform = ''; held = null;
-      };
-      addEventListener('pointerup', drop);
-      addEventListener('pointercancel', drop);
-      list.addEventListener('keydown', e => {
-        const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -2, ArrowDown: 2 }[e.key];
-        const all = tiles(), t = e.target.closest('li'), i = all.indexOf(t);
-        if (!step || !t) return;
-        e.preventDefault();
-        if (!all[i + step]) return;
-        swap(t, all[i + step]);
-        t.focus();
-        say.textContent = `${t.dataset.name} moved to position ${i + step + 1} of ${all.length}`;
-      });
-      const bars = [...box.querySelectorAll('rect')], count = box.querySelector('[data-count]');
-      let v = bars.map(b => +b.getAttribute('height')), n = 42;
-      setInterval(() => {
-        if (!onScreen() || calm.matches || document.hidden) return;
-        v = [...v.slice(1), 8 + Math.random() * 30];
-        bars.forEach((b, i) => { b.setAttribute('height', v[i]); b.setAttribute('y', 40 - v[i]); });
-        n = Math.max(20, n + Math.round(Math.random() * 6 - 3));
-        count.textContent = n;
-      }, 1400);
-    },
-
     /* Borrow My Charger: 1,000 generated entries and a nearest-five search. */
     chargers(box) {
       const cv = box.querySelector('canvas'), ctx = cv.getContext('2d');
@@ -138,15 +72,15 @@
         const best = rows.map(r => ({ r, d: Math.hypot((r.x - at.x) * w, (r.y - at.y) * h) })).sort((a, b) => a.d - b.d).slice(0, 5);
         const dot = (x, y, s, c) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, s, 0, 7); ctx.fill(); };
         ctx.clearRect(0, 0, w, h);
-        for (const r of rows) dot(r.x * w, r.y * h, 1.7, '#ffffffa0');
+        for (const r of rows) dot(r.x * w, r.y * h, 1.7, '#ffffff80');
         const X = at.x * w, Y = at.y * h;
-        ctx.strokeStyle = '#ffd400'; ctx.lineWidth = 1.5;
+        ctx.strokeStyle = '#8aa5ff'; ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.arc(X, Y, best[4].d + 7, 0, 7); ctx.stroke();
         for (const { r } of best) {
           ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(r.x * w, r.y * h); ctx.stroke();
-          dot(r.x * w, r.y * h, 4.5, '#ffd400');
+          dot(r.x * w, r.y * h, 4.5, '#8aa5ff');
         }
-        dot(X, Y, 7, '#15171a'); dot(X, Y, 4, '#fff');
+        dot(X, Y, 7, '#101114'); dot(X, Y, 4, '#fff');
         near.replaceChildren(...best.map(({ r }) => {
           const li = el('li');
           li.append(el('b', `Charger ${r.id}`), el('span', `${r.kw} kW`), el('span', `£${(r.price / 100).toFixed(2)}/hour`));
@@ -252,11 +186,8 @@
     }
   };
 
-  const seen = new WeakSet();
-  const watch = new IntersectionObserver(list => list.forEach(e => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))));
   for (const box of document.querySelectorAll('[data-demo]')) {
-    watch.observe(box);
     // A fault in one model must not take the others down.
-    try { demos[box.dataset.demo](box, () => seen.has(box)); } catch (err) { console.error(`Demo "${box.dataset.demo}" failed`, err); box.hidden = true; }
+    try { demos[box.dataset.demo](box); } catch (err) { console.error(`Demo "${box.dataset.demo}" failed`, err); box.hidden = true; }
   }
 }

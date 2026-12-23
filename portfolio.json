@@ -8,12 +8,20 @@
   "personalInfo": {
     "firstName": "Asif",
     "lastName": "Rabnawaz",
-    "headline": "Computer Science with Cybersecurity graduate, First-Class Honours. Looking for a software development or cybersecurity role.",
-    "email": "asifrabnawaz@gmail.com",
+    "headline": "Computer science and cybersecurity graduate with a First from the University of Salford. Looking for a software development or cybersecurity role.",
     "socials": [
-      { "name": "LinkedIn", "url": "https://linkedin.com/in/muhammad-asif-rabnawaz" },
-      { "name": "GitHub", "url": "https://github.com/asif-cs" },
-      { "name": "X", "url": "#" }
+      {
+        "name": "LinkedIn",
+        "url": "https://linkedin.com/in/muhammad-asif-rabnawaz"
+      },
+      {
+        "name": "GitHub",
+        "url": "https://github.com/asif-cs"
+      },
+      {
+        "name": "X",
+        "url": "#"
+      }
     ]
   },
   "about": [
@@ -22,23 +30,8 @@
   ],
   "projects": {
     "title": "Projects",
-    "intro": "Each project comes with a small working model of the idea behind it. I made the models for this page, with sample data. They aren’t screenshots.",
+    "intro": "The first project has real footage. The others come with small working models I made for this page, using sample data. Try them.",
     "items": [
-      {
-        "id": "collabocraft",
-        "title": "CollaboCraft",
-        "summary": "An academic productivity platform where students take notes together, schedule work and manage projects.",
-        "points": [
-          "Full-stack web application built on an MVC framework.",
-          "Granular role-based access control and encrypted user authentication.",
-          "Evaluated positively for both usability and security."
-        ],
-        "tags": ["PHP", "MVC", "JavaScript", "MySQL"],
-        "links": [{ "name": "Live demo", "url": "#" }, { "name": "Source code", "url": "#" }],
-        "demo": "access",
-        "demoHint": "Pick a role, then try each action.",
-        "media": []
-      },
       {
         "id": "hack-camp",
         "title": "Hack Camp secure communications app",
@@ -49,10 +42,21 @@
           "Automated tests that run against temporary data.",
           "Presented the original wireframes and prototypes in client demonstrations."
         ],
-        "tags": ["PHP", "JavaScript", "SQLite"],
-        "links": [{ "name": "Source code", "url": "https://github.com/asif-cs/morson-dashboard" }, { "name": "Case study", "url": "#" }],
-        "demo": "board",
-        "demoHint": "Drag a tile by its title, or focus one and use the arrow keys.",
+        "tags": [
+          "PHP",
+          "JavaScript",
+          "SQLite"
+        ],
+        "links": [
+          {
+            "name": "Source code",
+            "url": "https://github.com/asif-cs/morson-dashboard"
+          },
+          {
+            "name": "Case study",
+            "url": "#"
+          }
+        ],
         "media": [
           {
             "type": "video",
@@ -64,6 +68,35 @@
         ]
       },
       {
+        "id": "collabocraft",
+        "title": "CollaboCraft",
+        "summary": "An academic productivity platform where students take notes together, schedule work and manage projects.",
+        "points": [
+          "Full-stack web application built on an MVC framework.",
+          "Granular role-based access control and encrypted user authentication.",
+          "Evaluated positively for both usability and security."
+        ],
+        "tags": [
+          "PHP",
+          "MVC",
+          "JavaScript",
+          "MySQL"
+        ],
+        "links": [
+          {
+            "name": "Live demo",
+            "url": "#"
+          },
+          {
+            "name": "Source code",
+            "url": "#"
+          }
+        ],
+        "demo": "access",
+        "demoHint": "Pick a role, then try each action.",
+        "media": []
+      },
+      {
         "id": "borrow-my-charger",
         "title": "Borrow My Charger",
         "summary": "A concept for renting car chargers from other people, with a map for finding one nearby.",
@@ -71,8 +104,22 @@
           "Wrote a script to generate and manage over 1,000 mock user entries for realistic testing.",
           "Accessible interface with secure login."
         ],
-        "tags": ["PHP", "HTML", "CSS", "MySQL"],
-        "links": [{ "name": "Live demo", "url": "#" }, { "name": "Source code", "url": "#" }],
+        "tags": [
+          "PHP",
+          "HTML",
+          "CSS",
+          "MySQL"
+        ],
+        "links": [
+          {
+            "name": "Live demo",
+            "url": "#"
+          },
+          {
+            "name": "Source code",
+            "url": "#"
+          }
+        ],
         "demo": "chargers",
         "demoHint": "Click anywhere to find the five nearest chargers.",
         "media": []
@@ -85,8 +132,17 @@
           "QR code scanning to comply with COVID-19 regulations.",
           "Multiple languages, including Welsh."
         ],
-        "tags": [".NET", "C#", "HCI"],
-        "links": [{ "name": "Source code", "url": "#" }],
+        "tags": [
+          ".NET",
+          "C#",
+          "HCI"
+        ],
+        "links": [
+          {
+            "name": "Source code",
+            "url": "#"
+          }
+        ],
         "demo": "checkin",
         "demoHint": "Switch language, then scan the code.",
         "media": []
@@ -99,8 +155,17 @@
           "Object-oriented design, built in the BlueJ IDE.",
           "Search and filtering across the collection."
         ],
-        "tags": ["Java", "OOP", "BlueJ"],
-        "links": [{ "name": "Source code", "url": "#" }],
+        "tags": [
+          "Java",
+          "OOP",
+          "BlueJ"
+        ],
+        "links": [
+          {
+            "name": "Source code",
+            "url": "#"
+          }
+        ],
         "demo": "library",
         "demoHint": "Search the shelf, or borrow something.",
         "media": []
@@ -113,8 +178,16 @@
           "Media queries for every screen size.",
           "Checked against web standards with the W3C validator."
         ],
-        "tags": ["HTML", "CSS"],
-        "links": [{ "name": "Source code", "url": "#" }],
+        "tags": [
+          "HTML",
+          "CSS"
+        ],
+        "links": [
+          {
+            "name": "Source code",
+            "url": "#"
+          }
+        ],
         "demo": "responsive",
         "demoHint": "Drag the slider to resize the page.",
         "media": []
@@ -127,16 +200,24 @@
     "note": "College and university are drawn as September to July academic years.",
     "items": [
       {
-        "kind": "work", "title": "Store Assistant", "place": "Tesco",
-        "period": "August 2022 – present", "start": "2022-08", "end": null,
+        "kind": "work",
+        "title": "Store Assistant",
+        "place": "Tesco",
+        "period": "August 2022 – present",
+        "start": "2022-08",
+        "end": null,
         "points": [
           "Train new staff on tills and store operations.",
           "Solve customers’ problems with patience in a fast-paced store."
         ]
       },
       {
-        "kind": "work", "title": "Scrum Master, temporary project", "place": "Morson Projects",
-        "period": "December 2022 – January 2023", "start": "2022-12", "end": "2023-01",
+        "kind": "work",
+        "title": "Scrum Master, temporary project",
+        "place": "Morson Projects",
+        "period": "December 2022 – January 2023",
+        "start": "2022-12",
+        "end": "2023-01",
         "points": [
           "Led a five-member Agile team building a secure communications dashboard.",
           "Ran three sprints and four client demonstrations.",
@@ -144,38 +225,79 @@
         ]
       },
       {
-        "kind": "education", "title": "BSc (Hons) Computer Science with Cyber Security", "place": "University of Salford",
-        "period": "2020 – 2024", "start": "2020-09", "end": "2024-07",
+        "kind": "education",
+        "title": "BSc (Hons) Computer Science with Cyber Security",
+        "place": "University of Salford",
+        "period": "2020 – 2024",
+        "start": "2020-09",
+        "end": "2024-07",
         "points": [
           "First-Class Honours.",
           "Object-oriented programming, network security, cybersecurity tools and Agile development."
         ]
       },
       {
-        "kind": "work", "title": "Work experience", "place": "Barclays UK",
-        "period": "May 2018", "start": "2018-05", "end": "2018-05",
-        "points": ["Showed customers how to pay bills and withdraw money at the machines, and explained each step clearly."]
+        "kind": "work",
+        "title": "Work experience",
+        "place": "Barclays UK",
+        "period": "May 2018",
+        "start": "2018-05",
+        "end": "2018-05",
+        "points": [
+          "Showed customers how to pay bills and withdraw money at the machines, and explained each step clearly."
+        ]
       },
       {
-        "kind": "education", "title": "BTEC Nationals Extended Diploma in IT", "place": "The Manchester College",
-        "period": "2017 – 2019", "start": "2017-09", "end": "2019-07",
-        "points": ["Distinction* Distinction* Distinction*.", "Most Supportive Student of the Year, 2019."]
+        "kind": "education",
+        "title": "BTEC Nationals Extended Diploma in IT",
+        "place": "The Manchester College",
+        "period": "2017 – 2019",
+        "start": "2017-09",
+        "end": "2019-07",
+        "points": [
+          "Distinction* Distinction* Distinction*.",
+          "Most Supportive Student of the Year, 2019."
+        ]
       }
     ]
   },
   "skills": {
     "title": "Skills",
-    "intro": "Where a skill was used in a project above, the project is linked beside it.",
     "groups": {
-      "Languages": ["JavaScript", "Python", "Java", "PHP", "SQL", "HTML", "CSS"],
-      "Frameworks and libraries": ["React", "Node.js", "MVC", "PHP Ratchet (WebSocket)"],
-      "Cybersecurity": ["Penetration testing", "Vulnerability assessment"],
-      "Databases": ["MySQL", "PostgreSQL", "MongoDB"],
-      "Tools and platforms": ["Git", "Jira", "Figma", "Linux"]
+      "Languages": [
+        "JavaScript",
+        "Python",
+        "Java",
+        "PHP",
+        "SQL",
+        "HTML",
+        "CSS"
+      ],
+      "Frameworks and libraries": [
+        "React",
+        "Node.js",
+        "MVC",
+        "PHP Ratchet (WebSocket)"
+      ],
+      "Cybersecurity": [
+        "Penetration testing",
+        "Vulnerability assessment"
+      ],
+      "Databases": [
+        "MySQL",
+        "PostgreSQL",
+        "MongoDB"
+      ],
+      "Tools and platforms": [
+        "Git",
+        "Jira",
+        "Figma",
+        "Linux"
+      ]
     }
   },
   "contact": {
-    "title": "Get in touch",
-    "intro": "I’m open to roles, new projects and ideas."
+    "title": "Let’s talk",
+    "intro": "I’m open to roles, new projects and ideas. LinkedIn is the best place to reach me."
   }
 }

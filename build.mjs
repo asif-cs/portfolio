@@ -28,15 +28,6 @@ const demos = {
     <div class="acts">${each(['Read', 'Edit', 'Share', 'Delete'], a => `<button type="button" data-act="${a}">${a}</button>`)}</div>
     <ol class="log" data-log aria-live="polite" aria-label="Access log"><li>Access log: nothing requested yet</li></ol>`,
 
-  board: () => `
-    <ul class="tiles" data-tiles>
-      <li tabindex="0" data-name="Notices"><b>Notices</b><p>Fire drill, 11:00</p><p>Car park closed Friday</p></li>
-      <li tabindex="0" data-name="Visitors"><b>Visitors now</b><output data-count>42</output></li>
-      <li tabindex="0" data-name="Activity" class="hot"><b>Activity</b><svg data-bars viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">${each([14, 22, 18, 30, 26, 34, 28, 36], (h, i) =>
-        `<rect x="${i * 12.7}" y="${40 - h}" width="10" height="${h}"/>`)}</svg></li>
-      <li tabindex="0" data-name="Messages"><b>Messages</b><p>Demo moved to 2pm</p><p>Slides are ready</p></li>
-    </ul><p class="sr" data-say aria-live="polite"></p>`,
-
   chargers: () => `
     <canvas data-field tabindex="0" role="img" aria-label="1,000 mock chargers scattered across a field. Use the arrow keys to move the search point."></canvas>
     <div class="found"><ol data-near></ol><p><button type="button" data-gen>Generate a new 1,000</button> <span data-time></span></p></div>`,
@@ -66,14 +57,14 @@ const media = m => m.type === 'video'
 const project = p => {
   const links = live(p.links, p.title);
   for (const m of p.media) if (!existsSync(new URL(m.src, root))) throw new Error(`${p.title}: ${m.src} does not exist`);
+  const demo = p.demo ? `<div class="demo ${esc(p.demo)}" data-demo="${esc(p.demo)}" role="group" aria-label="Working model: ${esc(p.title)}">${demos[p.demo]()}
+      <p class="hint">${esc(p.demoHint)}</p></div>` : '';
   return `
-  <article class="project ${esc(p.demo)}" id="${esc(p.id)}">
-    <div class="demo" data-demo="${esc(p.demo)}" role="group" aria-label="Working model: ${esc(p.title)}">${demos[p.demo]()}
-      <p class="hint">${esc(p.demoHint)}</p></div>
+  <article class="project" id="${esc(p.id)}">
+    <div class="shown">${each(p.media, media)}${demo}</div>
     <div class="told"><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>
       <ul class="points">${each(p.points, x => `<li>${esc(x)}</li>`)}</ul>
-      <p class="tags">${esc(p.tags.join(', '))}</p>${links.length ? `<p class="links">${each(links, link)}</p>` : ''}
-      ${each(p.media, media)}</div>
+      <div class="foot"><ul class="chips">${each(p.tags, t => `<li>${esc(t)}</li>`)}</ul>${links.length ? `<p class="links">${each(links, link)}</p>` : ''}</div></div>
   </article>`;
 };
 
@@ -96,21 +87,19 @@ const stop = i => {
     </li>`;
 };
 
-/* ---------- Skills, linked to the projects that used them ---------- */
-const skill = s => {
-  const used = d.projects.items.filter(p => p.tags.some(t => t.toLowerCase() === s.toLowerCase()));
-  return `<li><b>${esc(s)}</b>${used.length ? `<span>${each(used, p => `<a href="#${esc(p.id)}">${esc(p.title)}</a>`)}</span>` : ''}</li>`;
-};
+// Ways to get in touch: the first is the main button. An `email` in personalInfo would lead, if set.
+const reach = each([...(me.email ? [{ name: 'Email me', url: `mailto:${me.email}` }] : []), ...socials], (s, i) =>
+  link(s).replace('<a ', `<a class="btn${i ? ' quiet' : ''}" `));
 
 const base = meta.siteUrl ? meta.siteUrl.replace(/\/?$/, '/') : '';
 if (!base) warnings.push('metadata.siteUrl is empty: set it to your domain so shared links show the preview image');
 const person = {
-  '@context': 'https://schema.org', '@type': 'Person', name, email: `mailto:${me.email}`, description: meta.siteDescription,
+  '@context': 'https://schema.org', '@type': 'Person', name, ...(me.email && { email: `mailto:${me.email}` }), description: meta.siteDescription,
   alumniOf: d.timeline.items.filter(i => i.kind === 'education').map(i => ({ '@type': 'EducationalOrganization', name: i.place })),
   knowsAbout: Object.values(d.skills.groups).flat(), sameAs: socials.map(s => s.url), ...(base && { url: base })
 };
 // No inline code or styles, nothing from other origins.
-const csp = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; form-action mailto:; base-uri 'none'";
+const csp = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; form-action 'none'; base-uri 'none'";
 const updated = new Date(`${meta.lastUpdated}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
 const html = `<!DOCTYPE html>
@@ -123,14 +112,15 @@ const html = `<!DOCTYPE html>
 <title>${esc(meta.siteName)}</title>
 <meta name="description" content="${esc(meta.siteDescription)}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#ffd400">
+<meta name="theme-color" content="#f5f5f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(name)}">
 <meta property="og:description" content="${esc(meta.siteDescription)}">
 <meta property="og:image" content="${esc(base)}media/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 ${base ? `<meta property="og:url" content="${esc(base)}">\n<link rel="canonical" href="${esc(base)}">\n` : ''}<link rel="icon" href="media/img/icon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <script src="js/theme.js"></script>
 <script src="js/site.js" defer></script>
@@ -145,14 +135,14 @@ ${base ? `<meta property="og:url" content="${esc(base)}">\n<link rel="canonical"
   <button type="button" id="theme" class="js-only" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z"/></svg></button>
 </header>
 <main>
-<section class="hero" id="home">
+<section class="hero band" id="home">
   <div class="plate">
-    <h1>${esc(me.firstName)} <span>${esc(me.lastName)}</span></h1>
-    <div><p>${esc(me.headline).replace(/\w+-\w+/g, '<span class="whole">$&</span>')}</p>
-    <p class="go"><a class="btn" href="#contact">Email me</a>${each(socials, link)}<button type="button" class="js-only" data-print>Print my CV</button></p>
-    <p class="print-only">${esc(me.email)}${each(socials, s => ` | ${esc(s.url.replace('https://', ''))}`)}</p></div>
+    <h1>${esc(name)}</h1>
+    <p class="lede">${esc(me.headline)}</p>
+    <p class="go">${reach}<button type="button" class="btn quiet js-only" data-print>Print my CV</button></p>
+    <p class="print-only">${[me.email, ...socials.map(s => s.url.replace('https://', ''))].filter(Boolean).map(esc).join(' | ')}</p>
   </div>
-  <picture><source type="image/webp" srcset="media/img/portrait-640.webp 640w, media/img/portrait-1100.webp 1100w" sizes="(max-width: 760px) 100vw, 46vw">
+  <picture><source type="image/webp" srcset="media/img/portrait-640.webp 640w, media/img/portrait-1100.webp 1100w" sizes="(max-width: 760px) 100vw, 460px">
     <img src="media/img/portrait-1100.jpg" width="1100" height="1278" alt="Portrait of ${esc(name)}" fetchpriority="high"></picture>
 </section>
 
@@ -173,22 +163,14 @@ ${base ? `<meta property="og:url" content="${esc(base)}">\n<link rel="canonical"
 </section>
 
 <section class="band" id="skills" aria-labelledby="h-skills">
-  <div class="head"><h2 id="h-skills">${esc(d.skills.title)}</h2><p>${esc(d.skills.intro)}</p></div>
-  <div class="skills">${each(Object.entries(d.skills.groups), ([g, list]) => `
-    <div><h3>${esc(g)}</h3><ul>${each(list, skill)}</ul></div>`)}
-  </div>
+  <div class="head"><h2 id="h-skills">${esc(d.skills.title)}</h2></div>
+  <dl class="skills">${each(Object.entries(d.skills.groups), ([g, list]) => `
+    <div><dt>${esc(g)}</dt><dd><ul class="chips">${each(list, s => `<li>${esc(s)}</li>`)}</ul></dd></div>`)}
+  </dl>
 </section>
 
-<section class="contact band" id="contact" aria-labelledby="h-contact">
-  <div><h2 id="h-contact">${esc(d.contact.title)}</h2><p>${esc(d.contact.intro)}</p>
-    <p class="mail"><a href="mailto:${esc(me.email)}">${esc(me.email)}</a></p>
-    <p class="go"><button type="button" class="js-only" data-copy="${esc(me.email)}">Copy address</button>${each(socials, link)}</p></div>
-  <form id="contact-form" class="js-only" data-to="${esc(me.email)}">
-    <label for="message">Your message</label>
-    <textarea id="message" name="message" rows="6" required></textarea>
-    <button class="btn">Open in my email app</button>
-    <p role="status"></p>
-  </form>
+<section class="band" id="contact" aria-labelledby="h-contact">
+  <div class="contact"><h2 id="h-contact">${esc(d.contact.title)}</h2><p>${esc(d.contact.intro)}</p><p class="go">${reach}</p></div>
 </section>
 </main>
 <footer class="band"><p>© ${today.getFullYear()} ${esc(name)}. Updated ${updated}.</p>
