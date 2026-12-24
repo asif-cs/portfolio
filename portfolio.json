@@ -3,7 +3,7 @@
     "siteName": "Asif Rabnawaz",
     "siteDescription": "Asif Rabnawaz is a Computer Science with Cybersecurity graduate (First-Class Honours, University of Salford) looking for a software development or cybersecurity role.",
     "siteUrl": "",
-    "lastUpdated": "2026-12-23"
+    "lastUpdated": "2026-12-24"
   },
   "personalInfo": {
     "firstName": "Asif",
@@ -25,79 +25,40 @@
     ]
   },
   "about": [
-    "I build web applications and think about who should be able to do what in them. At the University of Salford I worked across software development and security, on my own projects and in Agile teams.",
+    "I build web applications and think about who should be able to do what in them. At the University of Salford I built software on my own and in Agile teams, and worked on penetration testing, digital forensics and security auditing.",
     "I work in Python, Java, JavaScript, PHP and SQL. I’d like to bring that to a team that ships real products, and keep learning while I’m there."
   ],
   "projects": {
-    "title": "More projects",
-    "intro": "Each project below has a small working model that I made for this page, using sample data. Try them.",
+    "title": "Projects",
+    "intro": "I built these at university. My lecturers marked every one, and I passed them all. Open one for the details, and most have something to try.",
     "items": [
-      {
-        "id": "hack-camp",
-        "title": "Hack Camp",
-        "summary": "A secure communications app that began in 2022 as a university project for Morson Group. I’ve kept developing it since.",
-        "points": [
-          "Visual slide editor, live data from APIs, and separate slides for each screen.",
-          "Hashed passwords, CSRF protection, login throttling, and sanitised content on public screens.",
-          "Automated tests that run against temporary data.",
-          "Presented the original wireframes and prototypes in client demonstrations."
-        ],
-        "tags": [
-          "PHP",
-          "JavaScript",
-          "SQLite"
-        ],
-        "links": [
-          {
-            "name": "Read the case study",
-            "url": "hack-camp.html"
-          },
-          {
-            "name": "Source code",
-            "url": "https://github.com/asif-cs/morson-dashboard"
-          }
-        ],
-        "media": [],
-        "lead": "Build slides in the browser. Play them on office screens.",
-        "editor": {
-          "src": "media/img/hack-camp-editor.webp",
-          "small": "media/img/hack-camp-editor-1100.webp",
-          "alt": "The slide editor: a slide called This week on site with three key figures and a bar chart. The first figure is selected, with a formatting toolbar above it."
-        },
-        "screens": [
-          {
-            "src": "media/img/hack-camp-screen-3.webp",
-            "alt": "A line chart showing meeting rooms are busiest on Wednesday"
-          },
-          {
-            "src": "media/img/hack-camp-screen-4.webp",
-            "alt": "Fire drill instructions in two columns"
-          },
-          {
-            "src": "media/img/hack-camp-screen-1.webp",
-            "alt": "Three key figures and a bar chart of visitors by day"
-          },
-          {
-            "src": "media/img/hack-camp-screen-2.webp",
-            "alt": "A welcome message: Good morning"
-          }
-        ],
-        "caption": "The real app, running on sample data."
-      },
       {
         "id": "collabocraft",
         "title": "CollaboCraft",
-        "summary": "An academic productivity platform where students take notes together, schedule work and manage projects.",
+        "year": "2023 – 2024",
+        "role": "Final-year project",
+        "line": "Shared notes for students that update live.",
+        "summary": "I built all of this web app, where students take notes together, keep a schedule and manage projects.",
         "points": [
-          "Full-stack web application built on an MVC framework.",
-          "Granular role-based access control and encrypted user authentication.",
-          "Evaluated positively for both usability and security."
+          "Shared notes update for everyone who has them open, through a WebSocket server written in PHP.",
+          "Only a note’s owner can share, rename or delete it. Passwords are hashed.",
+          "Tasks, project deadlines, repeating events, and notes that export to Word.",
+          "Tested for usability, and against SQL injection, reused sessions and forged file paths, which it blocked."
         ],
         "tags": [
           "PHP",
           "MVC",
           "JavaScript",
-          "MySQL"
+          "HTML",
+          "CSS",
+          "MySQL",
+          "Ratchet",
+          "Chart.js"
+        ],
+        "skills": [
+          "Object-oriented programming",
+          "Responsive design",
+          "Secure web development"
         ],
         "links": [
           {
@@ -110,22 +71,37 @@
           }
         ],
         "demo": "access",
-        "demoHint": "Pick a role, then try each action.",
+        "demoHint": "A guest is someone the note is shared with. Pick who you are, then try each action.",
         "media": []
       },
       {
         "id": "borrow-my-charger",
         "title": "Borrow My Charger",
-        "summary": "A concept for renting car chargers from other people, with a map for finding one nearby.",
+        "year": "2022 – 2023",
+        "role": "Server side and client side",
+        "line": "Rent a car charger from someone nearby.",
+        "summary": "A web app for renting car chargers from the people who own them. I built it twice while we were being taught server-side and client-side scripting at university. Each version relied on one side, so I learned both.",
         "points": [
-          "Wrote a script to generate and manage over 1,000 mock user entries for realistic testing.",
-          "Accessible interface with secure login."
+          "The first version was server side, written in PHP.",
+          "The final version moved to the client side and added features. JavaScript runs the search, list and map without reloading the page.",
+          "Accessible interface, with search by address, distance and price.",
+          "Secure login, a search token that expires, and prepared statements for every query.",
+          "Wrote a script to generate and manage over 1,000 mock user entries for realistic testing."
         ],
         "tags": [
           "PHP",
+          "MVC",
+          "JavaScript",
           "HTML",
           "CSS",
-          "MySQL"
+          "MySQL",
+          "Leaflet"
+        ],
+        "skills": [
+          "Object-oriented programming",
+          "Responsive design",
+          "Interface design",
+          "Secure web development"
         ],
         "links": [
           {
@@ -142,16 +118,114 @@
         "media": []
       },
       {
+        "id": "morson-dashboard",
+        "title": "Morson Dashboard",
+        "year": "2022",
+        "role": "Scrum Master of the original team",
+        "line": "Build slides in the browser. Play them on office screens.",
+        "summary": "A secure communications app from 2022, first built as a university project for Morson Group. I’ve upgraded it throughout the last year.",
+        "points": [
+          "Visual slide editor, live data from APIs, and separate slides for each screen.",
+          "Hashed passwords, CSRF protection, login throttling, and sanitised content on public screens.",
+          "143 automated checks, run against temporary data.",
+          "Led a team of five through three sprints and four client demonstrations, presenting wireframes and prototypes.",
+          "Coordinated the team’s work in Microsoft Teams and GitHub."
+        ],
+        "tags": [
+          "PHP",
+          "MVC",
+          "JavaScript",
+          "HTML",
+          "CSS",
+          "SQLite",
+          "Chart.js"
+        ],
+        "skills": [
+          "Object-oriented programming",
+          "Responsive design",
+          "Secure web development",
+          "Agile and Scrum",
+          "Git",
+          "Leadership",
+          "Communication"
+        ],
+        "links": [
+          {
+            "name": "Read the case study",
+            "url": "morson-dashboard.html"
+          },
+          {
+            "name": "Source code",
+            "url": "https://github.com/asif-cs/morson-dashboard"
+          }
+        ],
+        "media": [],
+        "editor": {
+          "src": "media/img/morson-dashboard-editor.webp",
+          "small": "media/img/morson-dashboard-editor-1100.webp",
+          "alt": "The slide editor: a slide called This week on site with three key figures and a bar chart. The first figure is selected, with a formatting toolbar above it."
+        },
+        "screens": [
+          {
+            "src": "media/img/morson-dashboard-screen-3.webp",
+            "alt": "A line chart showing meeting rooms are busiest on Wednesday"
+          },
+          {
+            "src": "media/img/morson-dashboard-screen-4.webp",
+            "alt": "Fire drill instructions in two columns"
+          },
+          {
+            "src": "media/img/morson-dashboard-screen-1.webp",
+            "alt": "Three key figures and a bar chart of visitors by day"
+          },
+          {
+            "src": "media/img/morson-dashboard-screen-2.webp",
+            "alt": "A welcome message: Good morning"
+          }
+        ],
+        "caption": "The real app, running on sample data."
+      },
+      {
+        "id": "portfolio-v1",
+        "title": "My first portfolio",
+        "year": "2021",
+        "line": "The project that got me into coding.",
+        "summary": "This project got me into web development and coding. I made it in January 2021, in my first year at university, and set myself one rule: no JavaScript. I had to find other ways to make it responsive, and I learned a lot doing it.",
+        "points": [
+          "The phone menu is a hidden checkbox. Tapping the menu icon ticks it, and CSS slides the menu in.",
+          "Flexbox and media queries rearrange the pages at three widths, for laptops, tablets and phones.",
+          "Photo captions, button effects and smooth scrolling all come from CSS too.",
+          "Checked against web standards with the W3C validator."
+        ],
+        "tags": [
+          "HTML",
+          "CSS"
+        ],
+        "skills": [
+          "Responsive design"
+        ],
+        "links": [
+          {
+            "name": "Source code",
+            "url": "#"
+          }
+        ],
+        "mock": "A skeleton of the original layout. Switch screens, open the menu, or point at a picture (tap it on a phone). Like the original, it runs without JavaScript.",
+        "media": []
+      },
+      {
         "id": "medical-check-in",
         "title": "Medical centre check-in",
+        "year": "2020 – 2021",
+        "line": "Patients check in with a QR code, in English or Welsh.",
         "summary": "A desktop check-in system for patients, designed around human-computer interaction principles.",
         "points": [
           "QR code scanning to comply with COVID-19 regulations.",
           "Multiple languages, including Welsh."
         ],
         "tags": [
-          ".NET",
           "C#",
+          ".NET",
           "HCI"
         ],
         "links": [
@@ -167,6 +241,8 @@
       {
         "id": "digital-library",
         "title": "Digital library",
+        "year": "2020 – 2021",
+        "line": "A searchable collection, written in Java.",
         "summary": "A Java desktop application for managing the items in a digital library.",
         "points": [
           "Object-oriented design, built in the BlueJ IDE.",
@@ -186,85 +262,238 @@
         "demo": "library",
         "demoHint": "Search the shelf, or borrow something.",
         "media": []
-      },
+      }
+    ]
+  },
+  "security": {
+    "id": "cybersecurity",
+    "title": "Cybersecurity coursework",
+    "intro": "Practical work from the security modules of my degree. I attacked practice systems, examined a suspect’s computer, audited a college and designed secure networks.",
+    "items": [
       {
-        "id": "portfolio-v1",
-        "title": "My first portfolio",
-        "summary": "The site before this one, built from nothing but HTML and CSS.",
+        "id": "digital-forensics",
+        "short": "Forensics case",
+        "title": "Digital forensics case",
+        "year": "2024",
+        "role": "Cyber Investigation module",
+        "line": "Finding out who used a suspect’s computer, and what for.",
+        "summary": "A practice case: I examined a copy of a suspect’s disk and reported what I found, following the UK police guidelines for digital evidence.",
         "points": [
-          "Media queries for every screen size.",
-          "Checked against web standards with the W3C validator."
+          "Imaged the evidence with FTK Imager and logged how it was handled in a chain of custody.",
+          "Compared its MD5 fingerprint before and after. They matched, so the evidence was unchanged.",
+          "Used Autopsy to link a false name to the computer’s owner, and found password crackers and captured traffic.",
+          "Set out which UK laws the activity may have broken, including the Computer Misuse Act 1990."
         ],
         "tags": [
-          "HTML",
-          "CSS"
+          "Autopsy",
+          "FTK Imager",
+          "BitLocker"
         ],
-        "links": [
-          {
-            "name": "Source code",
-            "url": "#"
-          }
+        "skills": [
+          "Digital forensics"
         ],
-        "demo": "responsive",
-        "demoHint": "Drag the slider to resize the page.",
-        "media": []
+        "links": [],
+        "demo": "evidence",
+        "demoHint": "Change a single letter of the evidence. My case used MD5, and this model uses SHA-256, which is stronger."
+      },
+      {
+        "id": "security-audit",
+        "short": "Security audit",
+        "title": "Security audit and payment network",
+        "year": "2023 – 2024",
+        "role": "Information Security Management module",
+        "line": "Checking a college against ISO 27001, and protecting card payments.",
+        "summary": "Two case studies. I audited a college’s security management system, then designed a card payment network for a chain of three farm shops.",
+        "points": [
+          "Checked the college’s system against ISO 27001:2022, clause by clause.",
+          "Found two major gaps: weak control of its security documents, and little evidence of management reviews.",
+          "Set out seven threats to the shops, from ransomware to card skimmers, with defences for each.",
+          "Designed a network with firewalls, encryption, intrusion detection and backups, mapped to PCI DSS, CIS and GDPR."
+        ],
+        "tags": [
+          "ISO 27001",
+          "PCI DSS",
+          "CIS Controls",
+          "GDPR"
+        ],
+        "skills": [
+          "Security auditing",
+          "Network security"
+        ],
+        "links": [],
+        "demo": "defences",
+        "demoHint": "Pick a threat to see which parts of my design defend against it."
+      },
+      {
+        "id": "penetration-testing",
+        "short": "Penetration test",
+        "title": "Penetration test of a practice lab",
+        "year": "2022 – 2023",
+        "role": "Network Penetration Testing module",
+        "line": "Breaking into test machines, then explaining how to protect them.",
+        "summary": "I attacked deliberately weak machines on a closed virtual network, and wrote up each weakness with ways to fix it.",
+        "points": [
+          "Adapted a Python script to exploit a buffer overflow, which gave me a command line on a Windows 7 machine.",
+          "Read a test site’s database, including its password hashes, through SQL injection by hand and with sqlmap.",
+          "Took a session cookie with cross-site scripting, and ran my own code on the server through a file upload.",
+          "Before that, researched a UK retailer using only public sources, under agreed rules of engagement."
+        ],
+        "tags": [
+          "Kali Linux",
+          "Python",
+          "Metasploit",
+          "Nmap",
+          "sqlmap"
+        ],
+        "skills": [
+          "Penetration testing",
+          "Vulnerability assessment"
+        ],
+        "links": [],
+        "demo": "inject",
+        "demoHint": "An imitation with invented people. The attack works when typed text becomes part of the query, and a prepared statement stops it."
+      },
+      {
+        "id": "network-security",
+        "short": "Networking study",
+        "title": "Networks and social engineering",
+        "year": "2022 – 2023",
+        "role": "Networking and Security module",
+        "line": "Planning a network, and showing how people get tricked.",
+        "summary": "I planned the addresses for a small network, then wrote a report for managers on watching network traffic and on attacks that target people.",
+        "points": [
+          "Split one address range into four networks, each sized for its number of devices.",
+          "Explained how traffic analysis learns what’s normal and flags what isn’t, and what it costs in privacy.",
+          "Showed in a controlled test how a copied login page captures a password, and how to defend against it."
+        ],
+        "tags": [
+          "TCP/IP",
+          "Subnetting",
+          "Kali Linux"
+        ],
+        "skills": [
+          "Network security"
+        ],
+        "links": [],
+        "demo": "subnets",
+        "demoHint": "Change how many devices each network needs, up to 1,000."
       }
     ]
   },
   "timeline": {
-    "title": "Work and education",
-    "intro": "I worked at Tesco through the last two years of my degree, and finished with a First.",
-    "note": "College and university are drawn as September to July academic years.",
+    "title": "Timeline",
+    "intro": "I worked at Tesco while studying for my degree, and finished with a First. In 2025 I became a shift leader there.",
+    "note": "Where no month is given, study and two-year projects are drawn from September to July.",
     "items": [
       {
+        "id": "tesco",
+        "short": "Tesco",
         "kind": "work",
-        "title": "Store Assistant",
+        "title": "Shift Leader",
         "place": "Tesco",
-        "period": "August 2022 – present",
+        "period": "Aug 2022 – present",
         "start": "2022-08",
         "end": null,
         "points": [
-          "Train new staff on tills and store operations.",
-          "Solve customers’ problems with patience in a fast-paced store."
+          "Promoted from Store Assistant in 2025 to lead a team.",
+          "Leadership: set priorities, give everyone a clear role and support the team when it’s busy.",
+          "Problem solving: stay calm when something goes wrong, find the cause and decide what to do next."
+        ],
+        "skills": [
+          "Leadership",
+          "Problem solving",
+          "Communication"
         ]
       },
       {
-        "kind": "work",
-        "title": "Scrum Master, temporary project",
-        "place": "Morson Projects",
-        "period": "December 2022 – January 2023",
-        "start": "2022-12",
-        "end": "2023-01",
-        "points": [
-          "Led a five-member Agile team building a secure communications dashboard.",
-          "Ran three sprints and four client demonstrations.",
-          "Coordinated work in Microsoft Teams and GitHub."
-        ]
-      },
-      {
+        "id": "degree",
+        "short": "BSc degree",
         "kind": "education",
         "title": "BSc (Hons) Computer Science with Cyber Security",
         "place": "University of Salford",
-        "period": "2020 – 2024",
+        "period": "2020 – Jul 2024",
         "start": "2020-09",
         "end": "2024-07",
         "points": [
-          "First-Class Honours.",
-          "Object-oriented programming, network security, cybersecurity tools and Agile development."
+          "Graduated in July 2024 with First-Class Honours.",
+          "Software: object-oriented programming and Agile development.",
+          "Security: penetration testing, digital forensics, auditing and networks."
+        ],
+        "skills": [
+          "Object-oriented programming",
+          "Agile and Scrum",
+          "Network security"
+        ],
+        "insideNote": "The projects below were part of my degree. My lecturers marked every one, and I passed them all.",
+        "inside": [
+          {
+            "kind": "built",
+            "project": "collabocraft",
+            "title": "CollaboCraft",
+            "place": "Final-year project, all my own work",
+            "period": "Sep 2023 – Apr 2024",
+            "start": "2023-09",
+            "end": "2024-04"
+          },
+          {
+            "kind": "built",
+            "project": "cybersecurity",
+            "title": "Cybersecurity modules",
+            "place": "Penetration testing, forensics, auditing and networks",
+            "period": "2022 – 2024",
+            "start": "2022-09",
+            "end": "2024-05"
+          },
+          {
+            "kind": "built",
+            "project": "borrow-my-charger",
+            "title": "Borrow My Charger",
+            "place": "Built twice: server side, then client side",
+            "period": "2022 – 2023",
+            "start": "2022-09",
+            "end": "2023-07"
+          },
+          {
+            "kind": "built",
+            "project": "morson-dashboard",
+            "title": "Scrum Master, Morson Dashboard",
+            "place": "Led a team of five for Morson Group",
+            "period": "Dec 2022 – Jan 2023",
+            "start": "2022-12",
+            "end": "2023-01"
+          },
+          {
+            "kind": "built",
+            "project": "portfolio-v1",
+            "title": "My first portfolio",
+            "place": "The website that got me into web development",
+            "period": "2021",
+            "start": "2021-01",
+            "end": "2021-01"
+          },
+          {
+            "kind": "built",
+            "project": "medical-check-in",
+            "title": "Medical centre check-in",
+            "place": "Desktop app in C# and .NET",
+            "period": "2020 – 2021",
+            "start": "2020-09",
+            "end": "2021-07"
+          },
+          {
+            "kind": "built",
+            "project": "digital-library",
+            "title": "Digital library",
+            "place": "Desktop app in Java",
+            "period": "2020 – 2021",
+            "start": "2020-09",
+            "end": "2021-07"
+          }
         ]
       },
       {
-        "kind": "work",
-        "title": "Work experience",
-        "place": "Barclays UK",
-        "period": "May 2018",
-        "start": "2018-05",
-        "end": "2018-05",
-        "points": [
-          "Showed customers how to pay bills and withdraw money at the machines, and explained each step clearly."
-        ]
-      },
-      {
+        "id": "btec",
+        "short": "BTEC",
         "kind": "education",
         "title": "BTEC Nationals Extended Diploma in IT",
         "place": "The Manchester College",
@@ -274,36 +503,103 @@
         "points": [
           "Distinction* Distinction* Distinction*.",
           "Most Supportive Student of the Year, 2019."
+        ],
+        "inside": [
+          {
+            "id": "barclays",
+            "short": "Barclays",
+            "kind": "work",
+            "title": "Work placement",
+            "place": "Barclays UK, required by my college",
+            "period": "May 2018",
+            "start": "2018-05",
+            "end": "2018-05",
+            "points": [
+              "Built my communication skills by helping customers every day, shadowed staff, and learned about banking products and online banking."
+            ],
+            "skills": [
+              "Communication"
+            ]
+          }
         ]
       }
-    ]
+    ],
+    "printTitle": "Education and work"
   },
   "skills": {
     "title": "Skills",
+    "intro": "Where I used a skill in a project, a job or my degree, it’s named beside it.",
+    "covers": {
+      "SQL": [
+        "SQLite",
+        "MySQL"
+      ],
+      "PHP Ratchet (WebSocket)": [
+        "Ratchet"
+      ],
+      "Object-oriented programming": [
+        "OOP"
+      ],
+      "Interface design": [
+        "HCI"
+      ],
+      "Linux": [
+        "Kali Linux"
+      ]
+    },
     "groups": {
       "Languages": [
         "JavaScript",
-        "Python",
-        "Java",
         "PHP",
         "SQL",
         "HTML",
-        "CSS"
+        "CSS",
+        "Java",
+        "C#",
+        "Python"
       ],
       "Frameworks and libraries": [
+        ".NET",
+        "PHP Ratchet (WebSocket)",
+        "Chart.js",
+        "Leaflet",
         "React",
-        "Node.js",
-        "MVC",
-        "PHP Ratchet (WebSocket)"
-      ],
-      "Cybersecurity": [
-        "Penetration testing",
-        "Vulnerability assessment"
+        "Node.js"
       ],
       "Databases": [
         "MySQL",
+        "SQLite",
         "PostgreSQL",
         "MongoDB"
+      ],
+      "Design and methods": [
+        "MVC",
+        "Object-oriented programming",
+        "Responsive design",
+        "Interface design",
+        "Agile and Scrum"
+      ],
+      "Cybersecurity": [
+        "Penetration testing",
+        "Vulnerability assessment",
+        "Digital forensics",
+        "Security auditing",
+        "Network security",
+        "Secure web development"
+      ],
+      "Security tools and standards": [
+        "Metasploit",
+        "Nmap",
+        "sqlmap",
+        "Autopsy",
+        "FTK Imager",
+        "ISO 27001",
+        "PCI DSS"
+      ],
+      "Working with people": [
+        "Leadership",
+        "Problem solving",
+        "Communication"
       ],
       "Tools and platforms": [
         "Git",
@@ -319,6 +615,39 @@
   },
   "attack": {
     "title": "Try to get a script onto the screen",
-    "intro": "Anyone in the building can see these slides, so Hack Camp cleans everything before showing it. This is a JavaScript port of its PHP sanitiser. Attack it."
+    "intro": "Anyone in the building can see these slides, so Morson Dashboard cleans everything before showing it. This is a JavaScript port of its PHP sanitiser. Attack it, then switch it off to see what it stopped.",
+    "proof": "I ran this port and the PHP original on 5,000 random slides. Both gave the same result every time."
+  },
+  "audit": {
+    "title": "Ask your browser to break this page",
+    "intro": "This site has a security policy too. The button makes your browser attempt five things an attacker would want, for real, and reports what happened.",
+    "button": "Try to break it",
+    "tests": [
+      [
+        "handler",
+        "Run code hidden in a button",
+        "How a planted link or image usually goes off."
+      ],
+      [
+        "eval",
+        "Run text as code",
+        "How words typed into a form can become a program."
+      ],
+      [
+        "html",
+        "Turn raw text into page content",
+        "The usual way in for cross-site scripting."
+      ],
+      [
+        "image",
+        "Load a picture from another site",
+        "Enough to tell a stranger you were here."
+      ],
+      [
+        "send",
+        "Send data to another site",
+        "How stolen information leaves."
+      ]
+    ]
   }
 }

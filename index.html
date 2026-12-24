@@ -3,8 +3,8 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; form-action 'none'; base-uri 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; form-action 'none'; base-uri 'none'; require-trusted-types-for 'script'; trusted-types sanitiser">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Asif Rabnawaz</title>
 <meta name="description" content="Asif Rabnawaz is a Computer Science with Cybersecurity graduate (First-Class Honours, University of Salford) looking for a software development or cybersecurity role.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -15,155 +15,275 @@
 <meta property="og:image" content="media/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="media/img/icon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <script src="js/theme.js"></script>
 <script src="js/site.js" defer></script>
-<script src="js/demos.js" defer></script>
 <script src="js/sanitizer.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Asif Rabnawaz","description":"Asif Rabnawaz is a Computer Science with Cybersecurity graduate (First-Class Honours, University of Salford) looking for a software development or cybersecurity role.","alumniOf":[{"@type":"EducationalOrganization","name":"University of Salford"},{"@type":"EducationalOrganization","name":"The Manchester College"}],"knowsAbout":["JavaScript","Python","Java","PHP","SQL","HTML","CSS","React","Node.js","MVC","PHP Ratchet (WebSocket)","Penetration testing","Vulnerability assessment","MySQL","PostgreSQL","MongoDB","Git","Jira","Figma","Linux"],"sameAs":["https://linkedin.com/in/muhammad-asif-rabnawaz","https://github.com/asif-cs"]}</script>
+<script src="js/demos.js" defer></script>
+<script src="js/audit.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Asif Rabnawaz","description":"Asif Rabnawaz is a Computer Science with Cybersecurity graduate (First-Class Honours, University of Salford) looking for a software development or cybersecurity role.","alumniOf":[{"@type":"EducationalOrganization","name":"University of Salford"},{"@type":"EducationalOrganization","name":"The Manchester College"}],"knowsAbout":["JavaScript","PHP","SQL","HTML","CSS","Java","C#","Python",".NET","PHP Ratchet (WebSocket)","Chart.js","Leaflet","React","Node.js","MySQL","SQLite","PostgreSQL","MongoDB","MVC","Object-oriented programming","Responsive design","Interface design","Agile and Scrum","Penetration testing","Vulnerability assessment","Digital forensics","Security auditing","Network security","Secure web development","Metasploit","Nmap","sqlmap","Autopsy","FTK Imager","ISO 27001","PCI DSS","Leadership","Problem solving","Communication","Git","Jira","Figma","Linux"],"sameAs":["https://linkedin.com/in/muhammad-asif-rabnawaz","https://github.com/asif-cs"]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <a class="home" href="#home">Asif Rabnawaz</a>
-  <nav aria-label="Main"><a href="#projects">Projects</a><a href="#experience">Timeline</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
-  <button type="button" id="theme" class="js-only" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z"/></svg></button>
+<header class="top over">
+  <a class="home" href="#home">Asif<span> Rabnawaz</span></a>
+  <div class="menu-bar"><nav aria-label="Main"><a href="#projects">Projects</a><a href="#cybersecurity">Security</a><a href="#experience">Timeline</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  <button type="button" id="theme" class="js-only" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z"/></svg></button></div>
 </header>
 <main id="main" tabindex="-1">
 <section class="hero" id="home">
   <div class="plate">
     <h1>Asif Rabnawaz</h1>
     <p class="lede">Computer science and cybersecurity graduate with a First from the University of Salford. Looking for a software development or cybersecurity role.</p>
-    <p class="go"><a class="btn" href="https://linkedin.com/in/muhammad-asif-rabnawaz" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="btn quiet" href="https://github.com/asif-cs" target="_blank" rel="noopener noreferrer">GitHub</a><button type="button" class="btn quiet js-only" data-print>Print my CV</button></p>
+    <p class="go"><a class="btn" href="https://linkedin.com/in/muhammad-asif-rabnawaz" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="btn quiet" href="https://github.com/asif-cs" target="_blank" rel="noopener noreferrer">GitHub</a><a class="btn quiet" href="asif-rabnawaz-cv.pdf" download>Download my CV</a></p>
     <p class="print-only">linkedin.com/in/muhammad-asif-rabnawaz | github.com/asif-cs</p>
   </div>
-  <picture><source type="image/webp" srcset="media/img/portrait-640.webp 640w, media/img/portrait-1100.webp 1100w" sizes="(max-width: 760px) 100vw, 780px">
-    <img src="media/img/portrait-1100.jpg" width="1100" height="1278" alt="Portrait of Asif Rabnawaz" fetchpriority="high"></picture>
+  <picture><source type="image/webp" media="(max-width: 600px)" srcset="media/img/portrait-phone-640.webp 640w, media/img/portrait-phone-1126.webp 1126w" sizes="100vw" width="1126" height="1434">
+    <source type="image/webp" srcset="media/img/portrait-1100.webp 1100w, media/img/portrait-2048.webp 2048w" sizes="min(86vw, 112vh)">
+    <img src="media/img/portrait-1100.jpg" width="1100" height="984" alt="Portrait of Asif Rabnawaz" fetchpriority="high"></picture>
 </section>
 
-<section class="about band" id="about" aria-label="About"><p>I build web applications and think about who should be able to do what in them. At the University of Salford I worked across software development and security, on my own projects and in Agile teams.</p><p>I work in Python, Java, JavaScript, PHP and SQL. I’d like to bring that to a team that ships real products, and keep learning while I’m there.</p></section>
+<section class="about band" id="about" aria-label="About"><p>I build web applications and think about who should be able to do what in them. At the University of Salford I built software on my own and in Agile teams, and worked on penetration testing, digital forensics and security auditing.</p><p>I work in Python, Java, JavaScript, PHP and SQL. I’d like to bring that to a team that ships real products, and keep learning while I’m there.</p></section>
 
-<div id="projects">
-<section class="lead-project band" id="hack-camp" aria-labelledby="h-lead">
-  <p class="print-only print-head">Projects</p>
-  <div class="intro"><h2 id="h-lead">Hack Camp</h2><div><p class="big">Build slides in the browser. Play them on office screens.</p><p>A secure communications app that began in 2022 as a university project for Morson Group. I’ve kept developing it since.</p>
-    <p class="go"><a class="btn" href="hack-camp.html">Read the case study</a><a class="btn quiet" href="https://github.com/asif-cs/morson-dashboard" target="_blank" rel="noopener noreferrer">Source code</a></p></div></div>
-  <figure class="scene"><img class="editor" src="media/img/hack-camp-editor.webp" srcset="media/img/hack-camp-editor-1100.webp 1100w, media/img/hack-camp-editor.webp 2000w" sizes="(max-width: 760px) 100vw, 1060px" width="2000" height="1250" alt="The slide editor: a slide called This week on site with three key figures and a bar chart. The first figure is selected, with a formatting toolbar above it." loading="lazy">
-    <div class="tv" data-player role="group" aria-label="Slideshow, as a screen shows it"><div class="glass"><img src="media/img/hack-camp-screen-3.webp" width="1280" height="720" alt="A line chart showing meeting rooms are busiest on Wednesday" loading="lazy" class="on"><img src="media/img/hack-camp-screen-4.webp" width="1280" height="720" alt="Fire drill instructions in two columns" loading="lazy"><img src="media/img/hack-camp-screen-1.webp" width="1280" height="720" alt="Three key figures and a bar chart of visitors by day" loading="lazy"><img src="media/img/hack-camp-screen-2.webp" width="1280" height="720" alt="A welcome message: Good morning" loading="lazy"></div><button type="button" class="js-only">Pause</button></div><figcaption>The real app, running on sample data.</figcaption></figure>
-  <ul class="points"><li>Visual slide editor, live data from APIs, and separate slides for each screen.</li><li>Hashed passwords, CSRF protection, login throttling, and sanitised content on public screens.</li><li>Automated tests that run against temporary data.</li><li>Presented the original wireframes and prototypes in client demonstrations.</li></ul>
-</section>
-<section class="attack-band" id="attack" aria-labelledby="h-attack"><div class="band">
-  <div class="head"><h2 id="h-attack">Try to get a script onto the screen</h2><p>Anyone in the building can see these slides, so Hack Camp cleans everything before showing it. This is a JavaScript port of its PHP sanitiser. Attack it.</p></div>
-  <noscript><p>This part needs JavaScript.</p></noscript>
-  <div class="attack js-only" data-attack>
-    <div class="in"><label for="attack-input">Your slide text, as HTML</label><textarea id="attack-input" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
-      <div class="tries" role="group" aria-label="Example attacks"><button type="button" data-try="image" aria-pressed="false">Broken image</button><button type="button" data-try="script" aria-pressed="false">Script</button><button type="button" data-try="link" aria-pressed="false">Link</button><button type="button" data-try="cover" aria-pressed="false">Fake notice</button><button type="button" data-try="svg" aria-pressed="false">Drawing</button><button type="button" data-try="handler" aria-pressed="false">Hover trap</button></div></div>
-    <div class="cut"><h3>What the sanitiser cuts</h3><p class="code" data-cuts></p><ul data-why aria-live="polite"></ul></div>
-    <div class="out"><h3>What the screen shows</h3><div class="tv"><div class="glass wall" data-wall></div></div></div>
-  </div></div>
-</section></div>
-
-<section class="band" id="more" aria-labelledby="h-projects">
-  <div class="head"><h2 id="h-projects">More projects</h2><p class="js-only">Each project below has a small working model that I made for this page, using sample data. Try them.</p></div>
+<section class="band" id="projects" aria-labelledby="h-projects">
+  <div class="head"><h2 id="h-projects">Projects</h2><p class="js-only">I built these at university. My lecturers marked every one, and I passed them all. Open one for the details, and most have something to try.</p></div>
   <div class="projects">
-  <article class="project" id="collabocraft">
-    <div class="shown"><div class="demo access" data-demo="access" role="group" aria-label="Working model: CollaboCraft">
-    <fieldset class="seg"><legend>Signed in as</legend><label><input type="radio" name="role" value="Viewer" checked><span>Viewer</span></label><label><input type="radio" name="role" value="Member"><span>Member</span></label><label><input type="radio" name="role" value="Owner"><span>Owner</span></label></fieldset>
+  <details class="project" id="collabocraft">
+    <summary><img src="media/img/thumb-collabocraft.svg" width="360" height="240" alt="" loading="lazy">
+      <h3>CollaboCraft</h3><p>Shared notes for students that update live.</p><span class="year">2023 – 2024</span></summary>
+    <div class="inside">
+      <div class="told"><p class="role">Final-year project</p><p>I built all of this web app, where students take notes together, keep a schedule and manage projects.</p>
+        <ul class="points"><li>Shared notes update for everyone who has them open, through a WebSocket server written in PHP.</li><li>Only a note’s owner can share, rename or delete it. Passwords are hashed.</li><li>Tasks, project deadlines, repeating events, and notes that export to Word.</li><li>Tested for usability, and against SQL injection, reused sessions and forged file paths, which it blocked.</li></ul>
+        <ul class="chips"><li>PHP</li><li>MVC</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>MySQL</li><li>Ratchet</li><li>Chart.js</li></ul></div>
+      <div class="demo access" data-demo="access" role="group" aria-label="Working model: CollaboCraft">
+    <div class="seg" role="radiogroup" aria-labelledby="role-name"><p class="name" id="role-name">Signed in as</p><label><input type="radio" name="role" value="Stranger"><span>Stranger</span></label><label><input type="radio" name="role" value="Guest" checked><span>Guest</span></label><label><input type="radio" name="role" value="Owner"><span>Owner</span></label></div>
     <div class="doc"><b>Group project notes</b><ul data-lines><li>Interview two more students</li><li>Draft the database schema</li></ul></div>
     <div class="acts"><button type="button" data-act="Read">Read</button><button type="button" data-act="Edit">Edit</button><button type="button" data-act="Share">Share</button><button type="button" data-act="Delete">Delete</button></div>
     <ol class="log" data-log aria-live="polite" aria-label="Access log"><li>Access log: nothing requested yet</li></ol>
-      <p class="hint">Pick a role, then try each action.</p></div></div>
-    <div class="told"><h3>CollaboCraft</h3><p>An academic productivity platform where students take notes together, schedule work and manage projects.</p>
-      <ul class="points"><li>Full-stack web application built on an MVC framework.</li><li>Granular role-based access control and encrypted user authentication.</li><li>Evaluated positively for both usability and security.</li></ul>
-      <div class="foot"><ul class="chips"><li>PHP</li><li>MVC</li><li>JavaScript</li><li>MySQL</li></ul></div></div>
-  </article>
-  <article class="project" id="borrow-my-charger">
-    <div class="shown"><div class="demo chargers" data-demo="chargers" role="group" aria-label="Working model: Borrow My Charger">
-    <canvas data-field tabindex="0" role="img" aria-label="1,000 mock chargers scattered across a field. Use the arrow keys to move the search point."></canvas>
+      <p class="hint">A guest is someone the note is shared with. Pick who you are, then try each action.</p></div>
+    </div>
+  </details>
+  <details class="project" id="borrow-my-charger">
+    <summary><img src="media/img/thumb-borrow-my-charger.svg" width="360" height="240" alt="" loading="lazy">
+      <h3>Borrow My Charger</h3><p>Rent a car charger from someone nearby.</p><span class="year">2022 – 2023</span></summary>
+    <div class="inside">
+      <div class="told"><p class="role">Server side and client side</p><p>A web app for renting car chargers from the people who own them. I built it twice while we were being taught server-side and client-side scripting at university. Each version relied on one side, so I learned both.</p>
+        <ul class="points"><li>The first version was server side, written in PHP.</li><li>The final version moved to the client side and added features. JavaScript runs the search, list and map without reloading the page.</li><li>Accessible interface, with search by address, distance and price.</li><li>Secure login, a search token that expires, and prepared statements for every query.</li><li>Wrote a script to generate and manage over 1,000 mock user entries for realistic testing.</li></ul>
+        <ul class="chips"><li>PHP</li><li>MVC</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>MySQL</li><li>Leaflet</li></ul></div>
+      <div class="demo chargers" data-demo="chargers" role="group" aria-label="Working model: Borrow My Charger">
+    <canvas tabindex="0" role="img" aria-label="1,000 mock chargers scattered across a field. Use the arrow keys to move the search point."></canvas>
     <div class="found"><ol data-near></ol><p><button type="button" data-gen>Generate a new 1,000</button> <span data-time></span></p></div>
-      <p class="hint">Click anywhere to find the five nearest chargers.</p></div></div>
-    <div class="told"><h3>Borrow My Charger</h3><p>A concept for renting car chargers from other people, with a map for finding one nearby.</p>
-      <ul class="points"><li>Wrote a script to generate and manage over 1,000 mock user entries for realistic testing.</li><li>Accessible interface with secure login.</li></ul>
-      <div class="foot"><ul class="chips"><li>PHP</li><li>HTML</li><li>CSS</li><li>MySQL</li></ul></div></div>
-  </article>
-  <article class="project" id="medical-check-in">
-    <div class="shown"><div class="demo checkin" data-demo="checkin" role="group" aria-label="Working model: Medical centre check-in">
-    <fieldset class="seg"><legend class="sr">Language</legend>
+      <p class="hint">Click anywhere to find the five nearest chargers.</p></div>
+    </div>
+  </details>
+  <details class="project wide" id="morson-dashboard">
+    <summary><img src="media/img/thumb-morson-dashboard.svg" width="360" height="240" alt="" loading="lazy">
+      <h3>Morson Dashboard</h3><p>Build slides in the browser. Play them on office screens.</p><span class="year">2022</span></summary>
+    <div class="inside">
+      <div class="told"><p class="role">Scrum Master of the original team</p><p>A secure communications app from 2022, first built as a university project for Morson Group. I’ve upgraded it throughout the last year.</p>
+        <ul class="points"><li>Visual slide editor, live data from APIs, and separate slides for each screen.</li><li>Hashed passwords, CSRF protection, login throttling, and sanitised content on public screens.</li><li>143 automated checks, run against temporary data.</li><li>Led a team of five through three sprints and four client demonstrations, presenting wireframes and prototypes.</li><li>Coordinated the team’s work in Microsoft Teams and GitHub.</li></ul>
+        <ul class="chips"><li>PHP</li><li>MVC</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>SQLite</li><li>Chart.js</li></ul><p class="go"><a class="btn" href="morson-dashboard.html">Read the case study</a><a class="btn quiet" href="https://github.com/asif-cs/morson-dashboard" target="_blank" rel="noopener noreferrer">Source code</a></p></div>
+      <figure class="scene"><img class="editor" src="media/img/morson-dashboard-editor.webp" srcset="media/img/morson-dashboard-editor-1100.webp 1100w, media/img/morson-dashboard-editor.webp 2000w" sizes="(max-width: 760px) 100vw, 1060px" width="2000" height="1250" alt="The slide editor: a slide called This week on site with three key figures and a bar chart. The first figure is selected, with a formatting toolbar above it." loading="lazy">
+    <div class="tv" data-player role="group" aria-label="Slideshow, as a screen shows it"><div class="glass"><img src="media/img/morson-dashboard-screen-3.webp" width="1280" height="720" alt="A line chart showing meeting rooms are busiest on Wednesday" loading="lazy" class="on"><img src="media/img/morson-dashboard-screen-4.webp" width="1280" height="720" alt="Fire drill instructions in two columns" loading="lazy"><img src="media/img/morson-dashboard-screen-1.webp" width="1280" height="720" alt="Three key figures and a bar chart of visitors by day" loading="lazy"><img src="media/img/morson-dashboard-screen-2.webp" width="1280" height="720" alt="A welcome message: Good morning" loading="lazy"></div><button type="button" class="js-only">Pause</button></div><figcaption>The real app, running on sample data.</figcaption></figure><section class="attack-band" id="attack" aria-labelledby="h-attack">
+    <div class="head"><h4 id="h-attack">Try to get a script onto the screen</h4><p>Anyone in the building can see these slides, so Morson Dashboard cleans everything before showing it. This is a JavaScript port of its PHP sanitiser. Attack it, then switch it off to see what it stopped.</p></div>
+    <noscript><p>This part needs JavaScript.</p></noscript>
+    <div class="attack js-only" data-attack>
+      <div class="in"><label for="attack-input">Your slide text, as HTML</label><textarea id="attack-input" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        <div class="tries" role="group" aria-label="Example attacks"><button type="button" data-try="image" aria-pressed="false">Broken image</button><button type="button" data-try="script" aria-pressed="false">Script</button><button type="button" data-try="link" aria-pressed="false">Link</button><button type="button" data-try="cover" aria-pressed="false">Fake notice</button><button type="button" data-try="svg" aria-pressed="false">Drawing</button><button type="button" data-try="handler" aria-pressed="false">Hover trap</button></div></div>
+      <div class="cut"><h5>What the sanitiser cuts</h5><p class="code" data-cuts></p><ul data-why aria-live="polite"></ul></div>
+      <div class="out"><div class="outhead"><h5>What the screen shows</h5>
+        <div class="seg" role="radiogroup" aria-labelledby="sanitiser-name"><p class="name" id="sanitiser-name">Sanitiser</p><label><input type="radio" name="sanitiser" value="On" checked><span>On</span></label><label><input type="radio" name="sanitiser" value="Off"><span>Off</span></label></div></div>
+        <div class="tv"><div class="glass wall" data-wall></div></div><p class="aside" data-aside aria-live="polite"></p></div>
+    </div>
+    <p class="proof">I ran this port and the PHP original on 5,000 random slides. Both gave the same result every time.</p></section>
+    </div>
+  </details>
+  <details class="project" id="portfolio-v1">
+    <summary><img src="media/img/thumb-portfolio-v1.svg" width="360" height="240" alt="" loading="lazy">
+      <h3>My first portfolio</h3><p>The project that got me into coding.</p><span class="year">2021</span></summary>
+    <div class="inside">
+      <div class="told"><p>This project got me into web development and coding. I made it in January 2021, in my first year at university, and set myself one rule: no JavaScript. I had to find other ways to make it responsive, and I learned a lot doing it.</p>
+        <ul class="points"><li>The phone menu is a hidden checkbox. Tapping the menu icon ticks it, and CSS slides the menu in.</li><li>Flexbox and media queries rearrange the pages at three widths, for laptops, tablets and phones.</li><li>Photo captions, button effects and smooth scrolling all come from CSS too.</li><li>Checked against web standards with the W3C validator.</li></ul>
+        <ul class="chips"><li>HTML</li><li>CSS</li></ul></div>
+      <div class="demo mock" role="group" aria-label="Skeleton of the original site">
+      <div class="seg" role="radiogroup" aria-labelledby="screen-name"><p class="name sr" id="screen-name">Screen</p><label><input type="radio" name="screen" value="Laptop" checked><span>Laptop</span></label><label><input type="radio" name="screen" value="Tablet"><span>Tablet</span></label><label><input type="radio" name="screen" value="Phone"><span>Phone</span></label></div>
+      <div class="stage"><div class="site">
+        <input type="checkbox" id="mock-menu" class="sr" aria-label="Menu in the skeleton">
+        <div class="bar-top"><b></b><label for="mock-menu"><i></i><i></i><i></i></label></div>
+        <div class="menu"><i></i><i></i><i></i><i></i></div>
+        <div class="columns"><div class="main"><b></b><i></i><i></i><i></i><div class="photos"><span tabindex="0" role="img" aria-label="Photo 1, with a caption"><i></i><i></i></span><span tabindex="0" role="img" aria-label="Photo 2, with a caption"><i></i><i></i></span><span tabindex="0" role="img" aria-label="Photo 3, with a caption"><i></i><i></i></span></div></div>
+          <div class="side"><b></b><i></i><i></i><i></i><i></i></div></div>
+      </div></div>
+      <p class="hint">A skeleton of the original layout. Switch screens, open the menu, or point at a picture (tap it on a phone). Like the original, it runs without JavaScript.</p></div>
+    </div>
+  </details>
+  <details class="project" id="medical-check-in">
+    <summary><img src="media/img/thumb-medical-check-in.svg" width="360" height="240" alt="" loading="lazy">
+      <h3>Medical centre check-in</h3><p>Patients check in with a QR code, in English or Welsh.</p><span class="year">2020 – 2021</span></summary>
+    <div class="inside">
+      <div class="told"><p>A desktop check-in system for patients, designed around human-computer interaction principles.</p>
+        <ul class="points"><li>QR code scanning to comply with COVID-19 regulations.</li><li>Multiple languages, including Welsh.</li></ul>
+        <ul class="chips"><li>C#</li><li>.NET</li><li>HCI</li></ul></div>
+      <div class="demo checkin" data-demo="checkin" role="group" aria-label="Working model: Medical centre check-in">
+    <div class="seg" role="radiogroup" aria-labelledby="lang-name"><p class="name sr" id="lang-name">Language</p>
       <label><input type="radio" name="lang" value="en" checked><span>English</span></label>
-      <label><input type="radio" name="lang" value="cy"><span lang="cy">Cymraeg</span></label></fieldset>
+      <label><input type="radio" name="lang" value="cy"><span lang="cy">Cymraeg</span></label></div>
     <div class="kiosk" data-kiosk lang="en"><div class="qr"><img src="media/img/qr.svg" width="150" height="150" alt="QR code reading: Croeso! Welcome!"></div>
       <div aria-live="polite"><b data-t="hello">Welcome</b><p data-t="help">Hold your QR code up to the scanner.</p></div>
       <button type="button" data-t="scan">Scan code</button></div>
-      <p class="hint">Switch language, then scan the code.</p></div></div>
-    <div class="told"><h3>Medical centre check-in</h3><p>A desktop check-in system for patients, designed around human-computer interaction principles.</p>
-      <ul class="points"><li>QR code scanning to comply with COVID-19 regulations.</li><li>Multiple languages, including Welsh.</li></ul>
-      <div class="foot"><ul class="chips"><li>.NET</li><li>C#</li><li>HCI</li></ul></div></div>
-  </article>
-  <article class="project" id="digital-library">
-    <div class="shown"><div class="demo library" data-demo="library" role="group" aria-label="Working model: Digital library">
+      <p class="hint">Switch language, then scan the code.</p></div>
+    </div>
+  </details>
+  <details class="project" id="digital-library">
+    <summary><img src="media/img/thumb-digital-library.svg" width="360" height="240" alt="" loading="lazy">
+      <h3>Digital library</h3><p>A searchable collection, written in Java.</p><span class="year">2020 – 2021</span></summary>
+    <div class="inside">
+      <div class="told"><p>A Java desktop application for managing the items in a digital library.</p>
+        <ul class="points"><li>Object-oriented design, built in the BlueJ IDE.</li><li>Search and filtering across the collection.</li></ul>
+        <ul class="chips"><li>Java</li><li>OOP</li><li>BlueJ</li></ul></div>
+      <div class="demo library" data-demo="library" role="group" aria-label="Working model: Digital library">
     <label class="find"><span>Search the library</span><input type="search" id="library-search" autocomplete="off" placeholder="Try “code” or “film”"></label>
     <ul class="shelf" data-shelf tabindex="0" aria-label="Library items"></ul><p data-total aria-live="polite"></p>
-      <p class="hint">Search the shelf, or borrow something.</p></div></div>
-    <div class="told"><h3>Digital library</h3><p>A Java desktop application for managing the items in a digital library.</p>
-      <ul class="points"><li>Object-oriented design, built in the BlueJ IDE.</li><li>Search and filtering across the collection.</li></ul>
-      <div class="foot"><ul class="chips"><li>Java</li><li>OOP</li><li>BlueJ</li></ul></div></div>
-  </article>
-  <article class="project" id="portfolio-v1">
-    <div class="shown"><div class="demo responsive" data-demo="responsive" role="group" aria-label="Working model: My first portfolio">
-    <label class="size"><span>Page width <output data-w></output></span><input type="range" id="page-width" min="0" max="100" value="100"></label>
-    <div class="stage"><div class="page" data-page aria-hidden="true"><header><b>Asif</b><i></i><i></i><i></i></header>
-      <div class="lead"><span></span><p><i></i><i></i><i></i></p></div><div class="trio"><span></span><span></span><span></span></div></div></div>
-      <p class="hint">Drag the slider to resize the page.</p></div></div>
-    <div class="told"><h3>My first portfolio</h3><p>The site before this one, built from nothing but HTML and CSS.</p>
-      <ul class="points"><li>Media queries for every screen size.</li><li>Checked against web standards with the W3C validator.</li></ul>
-      <div class="foot"><ul class="chips"><li>HTML</li><li>CSS</li></ul></div></div>
-  </article>
+      <p class="hint">Search the shelf, or borrow something.</p></div>
+    </div>
+  </details>
   </div>
 </section>
 
-<section class="band line" id="experience" aria-labelledby="h-time">
-  <div class="head"><h2 id="h-time">Work and education</h2><p>I worked at Tesco through the last two years of my degree, and finished with a First.</p></div>
-  <div class="axis" aria-hidden="true"><svg><text x="3.57%" y="18">2018</text><text x="14.29%" y="18" class="odd">2019</text><text x="25%" y="18">2020</text><text x="35.71%" y="18" class="odd">2021</text><text x="46.43%" y="18">2022</text><text x="57.14%" y="18" class="odd">2023</text><text x="67.86%" y="18">2024</text><text x="78.57%" y="18" class="odd">2025</text><text x="89.29%" y="18">2026</text></svg></div>
+<section class="band" id="cybersecurity" aria-labelledby="h-security">
+  <div class="head"><h2 id="h-security">Cybersecurity coursework</h2><p>Practical work from the security modules of my degree. I attacked practice systems, examined a suspect’s computer, audited a college and designed secure networks.</p></div>
+  <div class="projects">
+  <details class="project" id="digital-forensics">
+    <summary><img src="media/img/thumb-digital-forensics.svg" width="360" height="240" alt="" loading="lazy">
+      <h3>Digital forensics case</h3><p>Finding out who used a suspect’s computer, and what for.</p><span class="year">2024</span></summary>
+    <div class="inside">
+      <div class="told"><p class="role">Cyber Investigation module</p><p>A practice case: I examined a copy of a suspect’s disk and reported what I found, following the UK police guidelines for digital evidence.</p>
+        <ul class="points"><li>Imaged the evidence with FTK Imager and logged how it was handled in a chain of custody.</li><li>Compared its MD5 fingerprint before and after. They matched, so the evidence was unchanged.</li><li>Used Autopsy to link a false name to the computer’s owner, and found password crackers and captured traffic.</li><li>Set out which UK laws the activity may have broken, including the Computer Misuse Act 1990.</li></ul>
+        <ul class="chips"><li>Autopsy</li><li>FTK Imager</li><li>BitLocker</li></ul></div>
+      <div class="demo evidence" data-demo="evidence" role="group" aria-label="Working model: Digital forensics case">
+    <label class="find"><span>The evidence</span><input type="text" id="evidence-text" maxlength="80" spellcheck="false" autocapitalize="off" autocomplete="off" value="Account 3 signed in at 21:14"></label>
+    <dl class="prints"><div><dt>Fingerprint when collected</dt><dd data-first></dd></div><div><dt>Fingerprint now</dt><dd data-now></dd></div></dl>
+    <p class="verdict" data-verdict aria-live="polite"></p><p class="acts"><button type="button" data-restore>Restore the evidence</button></p>
+      <p class="hint">Change a single letter of the evidence. My case used MD5, and this model uses SHA-256, which is stronger.</p></div>
+    </div>
+  </details>
+  <details class="project" id="security-audit">
+    <summary><img src="media/img/thumb-security-audit.svg" width="360" height="240" alt="" loading="lazy">
+      <h3>Security audit and payment network</h3><p>Checking a college against ISO 27001, and protecting card payments.</p><span class="year">2023 – 2024</span></summary>
+    <div class="inside">
+      <div class="told"><p class="role">Information Security Management module</p><p>Two case studies. I audited a college’s security management system, then designed a card payment network for a chain of three farm shops.</p>
+        <ul class="points"><li>Checked the college’s system against ISO 27001:2022, clause by clause.</li><li>Found two major gaps: weak control of its security documents, and little evidence of management reviews.</li><li>Set out seven threats to the shops, from ransomware to card skimmers, with defences for each.</li><li>Designed a network with firewalls, encryption, intrusion detection and backups, mapped to PCI DSS, CIS and GDPR.</li></ul>
+        <ul class="chips"><li>ISO 27001</li><li>PCI DSS</li><li>CIS Controls</li><li>GDPR</li></ul></div>
+      <div class="demo defences" data-demo="defences" role="group" aria-label="Working model: Security audit and payment network">
+    <div class="acts" role="group" aria-label="Threats"><button type="button" data-threat="0" aria-pressed="false">Data breach</button><button type="button" data-threat="1" aria-pressed="false">Phishing</button><button type="button" data-threat="2" aria-pressed="false">Malware</button><button type="button" data-threat="3" aria-pressed="false">Denial of service</button><button type="button" data-threat="4" aria-pressed="false">Ransomware</button><button type="button" data-threat="5" aria-pressed="false">Insiders</button><button type="button" data-threat="6" aria-pressed="false">Card skimmers</button></div>
+    <ul class="shields" aria-label="Defences"><li>Firewalls</li><li>Encryption</li><li>Intrusion detection</li><li>Access control</li><li>Staff training</li><li>Updates and anti-malware</li><li>Off-site backups</li><li>CCTV</li></ul>
+    <p class="verdict" data-verdict aria-live="polite"></p>
+      <p class="hint">Pick a threat to see which parts of my design defend against it.</p></div>
+    </div>
+  </details>
+  <details class="project" id="penetration-testing">
+    <summary><img src="media/img/thumb-penetration-testing.svg" width="360" height="240" alt="" loading="lazy">
+      <h3>Penetration test of a practice lab</h3><p>Breaking into test machines, then explaining how to protect them.</p><span class="year">2022 – 2023</span></summary>
+    <div class="inside">
+      <div class="told"><p class="role">Network Penetration Testing module</p><p>I attacked deliberately weak machines on a closed virtual network, and wrote up each weakness with ways to fix it.</p>
+        <ul class="points"><li>Adapted a Python script to exploit a buffer overflow, which gave me a command line on a Windows 7 machine.</li><li>Read a test site’s database, including its password hashes, through SQL injection by hand and with sqlmap.</li><li>Took a session cookie with cross-site scripting, and ran my own code on the server through a file upload.</li><li>Before that, researched a UK retailer using only public sources, under agreed rules of engagement.</li></ul>
+        <ul class="chips"><li>Kali Linux</li><li>Python</li><li>Metasploit</li><li>Nmap</li><li>sqlmap</li></ul></div>
+      <div class="demo inject" data-demo="inject" role="group" aria-label="Working model: Penetration test of a practice lab">
+    <div class="seg" role="radiogroup" aria-labelledby="query-name"><p class="name" id="query-name">Query</p><label><input type="radio" name="query" value="joined" checked><span>Joined text</span></label><label><input type="radio" name="query" value="prepared"><span>Prepared</span></label></div>
+    <label class="find"><span>Customer number</span><input type="text" id="inject-id" maxlength="40" spellcheck="false" autocapitalize="off" autocomplete="off" value="2"></label>
+    <p class="acts"><button type="button" data-try-id="2">2</button><button type="button" data-try-id="2 OR 1=1">2 OR 1=1</button><button type="button" data-try-id="2'">2'</button></p>
+    <p class="query" data-query></p><ul class="rows" data-rows aria-label="Customers returned"></ul><p class="verdict" data-verdict aria-live="polite"></p>
+      <p class="hint">An imitation with invented people. The attack works when typed text becomes part of the query, and a prepared statement stops it.</p></div>
+    </div>
+  </details>
+  <details class="project" id="network-security">
+    <summary><img src="media/img/thumb-network-security.svg" width="360" height="240" alt="" loading="lazy">
+      <h3>Networks and social engineering</h3><p>Planning a network, and showing how people get tricked.</p><span class="year">2022 – 2023</span></summary>
+    <div class="inside">
+      <div class="told"><p class="role">Networking and Security module</p><p>I planned the addresses for a small network, then wrote a report for managers on watching network traffic and on attacks that target people.</p>
+        <ul class="points"><li>Split one address range into four networks, each sized for its number of devices.</li><li>Explained how traffic analysis learns what’s normal and flags what isn’t, and what it costs in privacy.</li><li>Showed in a controlled test how a copied login page captures a password, and how to defend against it.</li></ul>
+        <ul class="chips"><li>TCP/IP</li><li>Subnetting</li><li>Kali Linux</li></ul></div>
+      <div class="demo subnets" data-demo="subnets" role="group" aria-label="Working model: Networks and social engineering">
+    <div class="needs"><label><span>Office</span><input type="number" min="1" max="1000" step="1" inputmode="numeric" name="Office" value="100"></label><label><span>Phones</span><input type="number" min="1" max="1000" step="1" inputmode="numeric" name="Phones" value="50"></label><label><span>Guests</span><input type="number" min="1" max="1000" step="1" inputmode="numeric" name="Guests" value="25"></label><label><span>Servers</span><input type="number" min="1" max="1000" step="1" inputmode="numeric" name="Servers" value="10"></label></div>
+    <div class="share" data-share aria-hidden="true"></div>
+    <ol class="nets" data-nets aria-label="Networks, largest first"></ol><p data-total aria-live="polite"></p>
+      <p class="hint">Change how many devices each network needs, up to 1,000.</p></div>
+    </div>
+  </details>
+  </div>
+</section>
+
+<section class="band" id="audit" aria-labelledby="h-audit"><div class="audit" data-audit>
+  <div><h2 id="h-audit">Ask your browser to break this page</h2><p>This site has a security policy too. The button makes your browser attempt five things an attacker would want, for real, and reports what happened.</p>
+    <p class="go js-only"><button type="button" class="btn" data-run>Try to break it</button></p><noscript><p>The button needs JavaScript.</p></noscript><p class="tally js-only" data-tally aria-live="polite"></p></div>
+  <ul><li data-test="handler"><b>Run code hidden in a button</b><span>How a planted link or image usually goes off.</span><i data-verdict></i></li><li data-test="eval"><b>Run text as code</b><span>How words typed into a form can become a program.</span><i data-verdict></i></li><li data-test="html"><b>Turn raw text into page content</b><span>The usual way in for cross-site scripting.</span><i data-verdict></i></li><li data-test="image"><b>Load a picture from another site</b><span>Enough to tell a stranger you were here.</span><i data-verdict></i></li><li data-test="send"><b>Send data to another site</b><span>How stolen information leaves.</span><i data-verdict></i></li></ul>
+</div></section>
+
+<section class="band" id="experience" aria-labelledby="h-time">
+  <div class="head"><h2 id="h-time"><span class="screen">Timeline</span><span class="print-only">Education and work</span></h2><p>I worked at Tesco while studying for my degree, and finished with a First. In 2025 I became a shift leader there.</p></div>
+  <div class="axis" aria-hidden="true"><p><span class="work">Work</span><span class="education">Study</span><span class="built">Project</span></p><svg><text x="3.57%" y="18">2018</text><text x="14.29%" y="18" class="odd">2019</text><text x="25%" y="18">2020</text><text x="35.71%" y="18" class="odd">2021</text><text x="46.43%" y="18">2022</text><text x="57.14%" y="18" class="odd">2023</text><text x="67.86%" y="18">2024</text><text x="78.57%" y="18" class="odd">2025</text><text x="89.29%" y="18">2026</text></svg></div>
   <ol class="stops">
-    <li class="work">
-      <div class="who"><h3>Store Assistant</h3><p>Tesco</p><p class="when">August 2022 – present</p></div>
-      <div class="ran"><svg class="bar" aria-hidden="true"><line x1="3.57%" x2="3.57%" y1="0" y2="100%"/><line x1="14.29%" x2="14.29%" y1="0" y2="100%"/><line x1="25%" x2="25%" y1="0" y2="100%"/><line x1="35.71%" x2="35.71%" y1="0" y2="100%"/><line x1="46.43%" x2="46.43%" y1="0" y2="100%"/><line x1="57.14%" x2="57.14%" y1="0" y2="100%"/><line x1="67.86%" x2="67.86%" y1="0" y2="100%"/><line x1="78.57%" x2="78.57%" y1="0" y2="100%"/><line x1="89.29%" x2="89.29%" y1="0" y2="100%"/><rect x="52.68%" y="8" width="47.32%" height="20"/></svg>
-        <ul class="points"><li>Train new staff on tills and store operations.</li><li>Solve customers’ problems with patience in a fast-paced store.</li></ul></div>
+    <li class="work" id="tesco"><div class="row"><p class="when"><b>Aug 2022 – present</b> <span>Work</span></p>
+      <div class="who"><h3>Shift Leader</h3><p>Tesco</p>
+        <ul class="points"><li>Promoted from Store Assistant in 2025 to lead a team.</li><li>Leadership: set priorities, give everyone a clear role and support the team when it’s busy.</li><li>Problem solving: stay calm when something goes wrong, find the cause and decide what to do next.</li></ul></div>
+      <svg class="bar" aria-hidden="true"><line x1="3.57%" x2="3.57%" y1="0" y2="100%"/><line x1="14.29%" x2="14.29%" y1="0" y2="100%"/><line x1="25%" x2="25%" y1="0" y2="100%"/><line x1="35.71%" x2="35.71%" y1="0" y2="100%"/><line x1="46.43%" x2="46.43%" y1="0" y2="100%"/><line x1="57.14%" x2="57.14%" y1="0" y2="100%"/><line x1="67.86%" x2="67.86%" y1="0" y2="100%"/><line x1="78.57%" x2="78.57%" y1="0" y2="100%"/><line x1="89.29%" x2="89.29%" y1="0" y2="100%"/><rect class="span" x="52.68%" width="47.32%"/><text class="in" x="52.68%" y="27">Aug 2022 – present</text></svg></div>
     </li>
-    <li class="work">
-      <div class="who"><h3>Scrum Master, temporary project</h3><p>Morson Projects</p><p class="when">December 2022 – January 2023</p></div>
-      <div class="ran"><svg class="bar" aria-hidden="true"><line x1="3.57%" x2="3.57%" y1="0" y2="100%"/><line x1="14.29%" x2="14.29%" y1="0" y2="100%"/><line x1="25%" x2="25%" y1="0" y2="100%"/><line x1="35.71%" x2="35.71%" y1="0" y2="100%"/><line x1="46.43%" x2="46.43%" y1="0" y2="100%"/><line x1="57.14%" x2="57.14%" y1="0" y2="100%"/><line x1="67.86%" x2="67.86%" y1="0" y2="100%"/><line x1="78.57%" x2="78.57%" y1="0" y2="100%"/><line x1="89.29%" x2="89.29%" y1="0" y2="100%"/><rect x="56.25%" y="8" width="1.79%" height="20" class="dot"/></svg>
-        <ul class="points"><li>Led a five-member Agile team building a secure communications dashboard.</li><li>Ran three sprints and four client demonstrations.</li><li>Coordinated work in Microsoft Teams and GitHub.</li></ul></div>
+    <li class="education" id="degree"><div class="row"><p class="when"><b>2020 – Jul 2024</b> <span>Study</span></p>
+      <div class="who"><h3>BSc (Hons) Computer Science with Cyber Security</h3><p>University of Salford</p>
+        <ul class="points"><li>Graduated in July 2024 with First-Class Honours.</li><li>Software: object-oriented programming and Agile development.</li><li>Security: penetration testing, digital forensics, auditing and networks.</li></ul></div>
+      <svg class="bar" aria-hidden="true"><rect class="band-of" x="32.14%" width="41.97%"/><line x1="3.57%" x2="3.57%" y1="0" y2="100%"/><line x1="14.29%" x2="14.29%" y1="0" y2="100%"/><line x1="25%" x2="25%" y1="0" y2="100%"/><line x1="35.71%" x2="35.71%" y1="0" y2="100%"/><line x1="46.43%" x2="46.43%" y1="0" y2="100%"/><line x1="57.14%" x2="57.14%" y1="0" y2="100%"/><line x1="67.86%" x2="67.86%" y1="0" y2="100%"/><line x1="78.57%" x2="78.57%" y1="0" y2="100%"/><line x1="89.29%" x2="89.29%" y1="0" y2="100%"/><rect class="span" x="32.14%" width="41.97%"/><text class="in" x="32.14%" y="27">2020 – Jul 2024</text></svg></div>
+      <div class="row during"><p>The projects below were part of my degree. My lecturers marked every one, and I passed them all.</p><svg class="bar" aria-hidden="true"><rect class="band-of" x="32.14%" width="41.97%"/><line x1="3.57%" x2="3.57%" y1="0" y2="100%"/><line x1="14.29%" x2="14.29%" y1="0" y2="100%"/><line x1="25%" x2="25%" y1="0" y2="100%"/><line x1="35.71%" x2="35.71%" y1="0" y2="100%"/><line x1="46.43%" x2="46.43%" y1="0" y2="100%"/><line x1="57.14%" x2="57.14%" y1="0" y2="100%"/><line x1="67.86%" x2="67.86%" y1="0" y2="100%"/><line x1="78.57%" x2="78.57%" y1="0" y2="100%"/><line x1="89.29%" x2="89.29%" y1="0" y2="100%"/></svg></div>
+      <ol class="nested">
+      <li class="row built"><p class="when"><b>Sep 2023 – Apr 2024</b> <span>Project</span></p>
+      <div class="who"><h4><a href="#collabocraft">CollaboCraft</a></h4><p>Final-year project, all my own work</p></div>
+      <svg class="bar" aria-hidden="true"><rect class="band-of" x="32.14%" width="41.97%"/><line x1="3.57%" x2="3.57%" y1="0" y2="100%"/><line x1="14.29%" x2="14.29%" y1="0" y2="100%"/><line x1="25%" x2="25%" y1="0" y2="100%"/><line x1="35.71%" x2="35.71%" y1="0" y2="100%"/><line x1="46.43%" x2="46.43%" y1="0" y2="100%"/><line x1="57.14%" x2="57.14%" y1="0" y2="100%"/><line x1="67.86%" x2="67.86%" y1="0" y2="100%"/><line x1="78.57%" x2="78.57%" y1="0" y2="100%"/><line x1="89.29%" x2="89.29%" y1="0" y2="100%"/><rect class="span" x="64.29%" width="7.14%"/><text class="before" x="64.29%" y="22">Sep 2023 – Apr 2024</text></svg></li>
+      <li class="row built"><p class="when"><b>2022 – 2024</b> <span>Project</span></p>
+      <div class="who"><h4><a href="#cybersecurity">Cybersecurity modules</a></h4><p>Penetration testing, forensics, auditing and networks</p></div>
+      <svg class="bar" aria-hidden="true"><rect class="band-of" x="32.14%" width="41.97%"/><line x1="3.57%" x2="3.57%" y1="0" y2="100%"/><line x1="14.29%" x2="14.29%" y1="0" y2="100%"/><line x1="25%" x2="25%" y1="0" y2="100%"/><line x1="35.71%" x2="35.71%" y1="0" y2="100%"/><line x1="46.43%" x2="46.43%" y1="0" y2="100%"/><line x1="57.14%" x2="57.14%" y1="0" y2="100%"/><line x1="67.86%" x2="67.86%" y1="0" y2="100%"/><line x1="78.57%" x2="78.57%" y1="0" y2="100%"/><line x1="89.29%" x2="89.29%" y1="0" y2="100%"/><rect class="span" x="53.57%" width="18.75%"/><text class="before" x="53.57%" y="22">2022 – 2024</text></svg></li>
+      <li class="row built"><p class="when"><b>2022 – 2023</b> <span>Project</span></p>
+      <div class="who"><h4><a href="#borrow-my-charger">Borrow My Charger</a></h4><p>Built twice: server side, then client side</p></div>
+      <svg class="bar" aria-hidden="true"><rect class="band-of" x="32.14%" width="41.97%"/><line x1="3.57%" x2="3.57%" y1="0" y2="100%"/><line x1="14.29%" x2="14.29%" y1="0" y2="100%"/><line x1="25%" x2="25%" y1="0" y2="100%"/><line x1="35.71%" x2="35.71%" y1="0" y2="100%"/><line x1="46.43%" x2="46.43%" y1="0" y2="100%"/><line x1="57.14%" x2="57.14%" y1="0" y2="100%"/><line x1="67.86%" x2="67.86%" y1="0" y2="100%"/><line x1="78.57%" x2="78.57%" y1="0" y2="100%"/><line x1="89.29%" x2="89.29%" y1="0" y2="100%"/><rect class="span" x="53.57%" width="9.82%"/><text class="before" x="53.57%" y="22">2022 – 2023</text></svg></li>
+      <li class="row built"><p class="when"><b>Dec 2022 – Jan 2023</b> <span>Project</span></p>
+      <div class="who"><h4><a href="#morson-dashboard">Scrum Master, Morson Dashboard</a></h4><p>Led a team of five for Morson Group</p></div>
+      <svg class="bar" aria-hidden="true"><rect class="band-of" x="32.14%" width="41.97%"/><line x1="3.57%" x2="3.57%" y1="0" y2="100%"/><line x1="14.29%" x2="14.29%" y1="0" y2="100%"/><line x1="25%" x2="25%" y1="0" y2="100%"/><line x1="35.71%" x2="35.71%" y1="0" y2="100%"/><line x1="46.43%" x2="46.43%" y1="0" y2="100%"/><line x1="57.14%" x2="57.14%" y1="0" y2="100%"/><line x1="67.86%" x2="67.86%" y1="0" y2="100%"/><line x1="78.57%" x2="78.57%" y1="0" y2="100%"/><line x1="89.29%" x2="89.29%" y1="0" y2="100%"/><rect class="span dot" x="56.25%" width="1.79%"/><text class="before" x="56.25%" y="22">Dec 2022 – Jan 2023</text></svg></li>
+      <li class="row built"><p class="when"><b>2021</b> <span>Project</span></p>
+      <div class="who"><h4><a href="#portfolio-v1">My first portfolio</a></h4><p>The website that got me into web development</p></div>
+      <svg class="bar" aria-hidden="true"><rect class="band-of" x="32.14%" width="41.97%"/><line x1="3.57%" x2="3.57%" y1="0" y2="100%"/><line x1="14.29%" x2="14.29%" y1="0" y2="100%"/><line x1="25%" x2="25%" y1="0" y2="100%"/><line x1="35.71%" x2="35.71%" y1="0" y2="100%"/><line x1="46.43%" x2="46.43%" y1="0" y2="100%"/><line x1="57.14%" x2="57.14%" y1="0" y2="100%"/><line x1="67.86%" x2="67.86%" y1="0" y2="100%"/><line x1="78.57%" x2="78.57%" y1="0" y2="100%"/><line x1="89.29%" x2="89.29%" y1="0" y2="100%"/><rect class="span dot" x="35.71%" width="0.9%"/><text class="past" x="35.71%" y="22">2021</text></svg></li>
+      <li class="row built"><p class="when"><b>2020 – 2021</b> <span>Project</span></p>
+      <div class="who"><h4><a href="#medical-check-in">Medical centre check-in</a></h4><p>Desktop app in C# and .NET</p></div>
+      <svg class="bar" aria-hidden="true"><rect class="band-of" x="32.14%" width="41.97%"/><line x1="3.57%" x2="3.57%" y1="0" y2="100%"/><line x1="14.29%" x2="14.29%" y1="0" y2="100%"/><line x1="25%" x2="25%" y1="0" y2="100%"/><line x1="35.71%" x2="35.71%" y1="0" y2="100%"/><line x1="46.43%" x2="46.43%" y1="0" y2="100%"/><line x1="57.14%" x2="57.14%" y1="0" y2="100%"/><line x1="67.86%" x2="67.86%" y1="0" y2="100%"/><line x1="78.57%" x2="78.57%" y1="0" y2="100%"/><line x1="89.29%" x2="89.29%" y1="0" y2="100%"/><rect class="span" x="32.14%" width="9.82%"/><text class="after" x="41.96%" y="22">2020 – 2021</text></svg></li>
+      <li class="row built"><p class="when"><b>2020 – 2021</b> <span>Project</span></p>
+      <div class="who"><h4><a href="#digital-library">Digital library</a></h4><p>Desktop app in Java</p></div>
+      <svg class="bar" aria-hidden="true"><rect class="band-of" x="32.14%" width="41.97%"/><line x1="3.57%" x2="3.57%" y1="0" y2="100%"/><line x1="14.29%" x2="14.29%" y1="0" y2="100%"/><line x1="25%" x2="25%" y1="0" y2="100%"/><line x1="35.71%" x2="35.71%" y1="0" y2="100%"/><line x1="46.43%" x2="46.43%" y1="0" y2="100%"/><line x1="57.14%" x2="57.14%" y1="0" y2="100%"/><line x1="67.86%" x2="67.86%" y1="0" y2="100%"/><line x1="78.57%" x2="78.57%" y1="0" y2="100%"/><line x1="89.29%" x2="89.29%" y1="0" y2="100%"/><rect class="span" x="32.14%" width="9.82%"/><text class="after" x="41.96%" y="22">2020 – 2021</text></svg></li>
+      </ol>
     </li>
-    <li class="education">
-      <div class="who"><h3>BSc (Hons) Computer Science with Cyber Security</h3><p>University of Salford</p><p class="when">2020 – 2024</p></div>
-      <div class="ran"><svg class="bar" aria-hidden="true"><line x1="3.57%" x2="3.57%" y1="0" y2="100%"/><line x1="14.29%" x2="14.29%" y1="0" y2="100%"/><line x1="25%" x2="25%" y1="0" y2="100%"/><line x1="35.71%" x2="35.71%" y1="0" y2="100%"/><line x1="46.43%" x2="46.43%" y1="0" y2="100%"/><line x1="57.14%" x2="57.14%" y1="0" y2="100%"/><line x1="67.86%" x2="67.86%" y1="0" y2="100%"/><line x1="78.57%" x2="78.57%" y1="0" y2="100%"/><line x1="89.29%" x2="89.29%" y1="0" y2="100%"/><rect x="32.14%" y="8" width="41.97%" height="20"/></svg>
-        <ul class="points"><li>First-Class Honours.</li><li>Object-oriented programming, network security, cybersecurity tools and Agile development.</li></ul></div>
-    </li>
-    <li class="work">
-      <div class="who"><h3>Work experience</h3><p>Barclays UK</p><p class="when">May 2018</p></div>
-      <div class="ran"><svg class="bar" aria-hidden="true"><line x1="3.57%" x2="3.57%" y1="0" y2="100%"/><line x1="14.29%" x2="14.29%" y1="0" y2="100%"/><line x1="25%" x2="25%" y1="0" y2="100%"/><line x1="35.71%" x2="35.71%" y1="0" y2="100%"/><line x1="46.43%" x2="46.43%" y1="0" y2="100%"/><line x1="57.14%" x2="57.14%" y1="0" y2="100%"/><line x1="67.86%" x2="67.86%" y1="0" y2="100%"/><line x1="78.57%" x2="78.57%" y1="0" y2="100%"/><line x1="89.29%" x2="89.29%" y1="0" y2="100%"/><rect x="7.14%" y="8" width="0.9%" height="20" class="dot"/></svg>
-        <ul class="points"><li>Showed customers how to pay bills and withdraw money at the machines, and explained each step clearly.</li></ul></div>
-    </li>
-    <li class="education">
-      <div class="who"><h3>BTEC Nationals Extended Diploma in IT</h3><p>The Manchester College</p><p class="when">2017 – 2019</p></div>
-      <div class="ran"><svg class="bar" aria-hidden="true"><line x1="3.57%" x2="3.57%" y1="0" y2="100%"/><line x1="14.29%" x2="14.29%" y1="0" y2="100%"/><line x1="25%" x2="25%" y1="0" y2="100%"/><line x1="35.71%" x2="35.71%" y1="0" y2="100%"/><line x1="46.43%" x2="46.43%" y1="0" y2="100%"/><line x1="57.14%" x2="57.14%" y1="0" y2="100%"/><line x1="67.86%" x2="67.86%" y1="0" y2="100%"/><line x1="78.57%" x2="78.57%" y1="0" y2="100%"/><line x1="89.29%" x2="89.29%" y1="0" y2="100%"/><rect x="0%" y="8" width="20.54%" height="20"/></svg>
+    <li class="education" id="btec"><div class="row"><p class="when"><b>2017 – 2019</b> <span>Study</span></p>
+      <div class="who"><h3>BTEC Nationals Extended Diploma in IT</h3><p>The Manchester College</p>
         <ul class="points"><li>Distinction* Distinction* Distinction*.</li><li>Most Supportive Student of the Year, 2019.</li></ul></div>
+      <svg class="bar" aria-hidden="true"><rect class="band-of" x="0%" width="20.54%"/><line x1="3.57%" x2="3.57%" y1="0" y2="100%"/><line x1="14.29%" x2="14.29%" y1="0" y2="100%"/><line x1="25%" x2="25%" y1="0" y2="100%"/><line x1="35.71%" x2="35.71%" y1="0" y2="100%"/><line x1="46.43%" x2="46.43%" y1="0" y2="100%"/><line x1="57.14%" x2="57.14%" y1="0" y2="100%"/><line x1="67.86%" x2="67.86%" y1="0" y2="100%"/><line x1="78.57%" x2="78.57%" y1="0" y2="100%"/><line x1="89.29%" x2="89.29%" y1="0" y2="100%"/><rect class="span" x="0%" width="20.54%"/><text class="after" x="20.54%" y="27">2017 – 2019</text></svg></div>
+      <ol class="nested">
+      <li class="row work" id="barclays"><p class="when"><b>May 2018</b> <span>Work</span></p>
+      <div class="who"><h4>Work placement</h4><p>Barclays UK, required by my college</p>
+        <ul class="points"><li>Built my communication skills by helping customers every day, shadowed staff, and learned about banking products and online banking.</li></ul></div>
+      <svg class="bar" aria-hidden="true"><rect class="band-of" x="0%" width="20.54%"/><line x1="3.57%" x2="3.57%" y1="0" y2="100%"/><line x1="14.29%" x2="14.29%" y1="0" y2="100%"/><line x1="25%" x2="25%" y1="0" y2="100%"/><line x1="35.71%" x2="35.71%" y1="0" y2="100%"/><line x1="46.43%" x2="46.43%" y1="0" y2="100%"/><line x1="57.14%" x2="57.14%" y1="0" y2="100%"/><line x1="67.86%" x2="67.86%" y1="0" y2="100%"/><line x1="78.57%" x2="78.57%" y1="0" y2="100%"/><line x1="89.29%" x2="89.29%" y1="0" y2="100%"/><rect class="span dot" x="7.14%" width="0.9%"/><text class="past" x="7.14%" y="22">May 2018</text></svg></li>
+      </ol>
     </li>
   </ol>
-  <p class="note">College and university are drawn as September to July academic years.</p>
+  <p class="note">Where no month is given, study and two-year projects are drawn from September to July.</p>
 </section>
 
 <section class="band" id="skills" aria-labelledby="h-skills">
-  <div class="head"><h2 id="h-skills">Skills</h2></div>
+  <div class="head"><h2 id="h-skills">Skills</h2><p>Where I used a skill in a project, a job or my degree, it’s named beside it.</p></div>
   <dl class="skills">
-    <div><dt>Languages</dt><dd><ul class="chips"><li>JavaScript</li><li>Python</li><li>Java</li><li>PHP</li><li>SQL</li><li>HTML</li><li>CSS</li></ul></dd></div>
-    <div><dt>Frameworks and libraries</dt><dd><ul class="chips"><li>React</li><li>Node.js</li><li>MVC</li><li>PHP Ratchet (WebSocket)</li></ul></dd></div>
-    <div><dt>Cybersecurity</dt><dd><ul class="chips"><li>Penetration testing</li><li>Vulnerability assessment</li></ul></dd></div>
-    <div><dt>Databases</dt><dd><ul class="chips"><li>MySQL</li><li>PostgreSQL</li><li>MongoDB</li></ul></dd></div>
-    <div><dt>Tools and platforms</dt><dd><ul class="chips"><li>Git</li><li>Jira</li><li>Figma</li><li>Linux</li></ul></dd></div>
+    <div><dt>Languages</dt><dd><ul class="chips"><li class="used"><b>JavaScript</b><span><a href="#collabocraft">CollaboCraft</a>, <a href="#borrow-my-charger">Borrow My Charger</a>, <a href="#morson-dashboard">Morson Dashboard</a></span></li><li class="used"><b>PHP</b><span><a href="#collabocraft">CollaboCraft</a>, <a href="#borrow-my-charger">Borrow My Charger</a>, <a href="#morson-dashboard">Morson Dashboard</a></span></li><li class="used"><b>SQL</b><span><a href="#collabocraft">CollaboCraft</a>, <a href="#borrow-my-charger">Borrow My Charger</a>, <a href="#morson-dashboard">Morson Dashboard</a></span></li><li class="used"><b>HTML</b><span><a href="#collabocraft">CollaboCraft</a>, <a href="#borrow-my-charger">Borrow My Charger</a>, <a href="#morson-dashboard">Morson Dashboard</a>, <a href="#portfolio-v1">My first portfolio</a></span></li><li class="used"><b>CSS</b><span><a href="#collabocraft">CollaboCraft</a>, <a href="#borrow-my-charger">Borrow My Charger</a>, <a href="#morson-dashboard">Morson Dashboard</a>, <a href="#portfolio-v1">My first portfolio</a></span></li><li class="used"><b>Java</b><span><a href="#digital-library">Digital library</a></span></li><li class="used"><b>C#</b><span><a href="#medical-check-in">Medical centre check-in</a></span></li><li class="used"><b>Python</b><span><a href="#penetration-testing">Penetration test</a></span></li></ul></dd></div>
+    <div><dt>Frameworks and libraries</dt><dd><ul class="chips"><li class="used"><b>.NET</b><span><a href="#medical-check-in">Medical centre check-in</a></span></li><li class="used"><b>PHP Ratchet (WebSocket)</b><span><a href="#collabocraft">CollaboCraft</a></span></li><li class="used"><b>Chart.js</b><span><a href="#collabocraft">CollaboCraft</a>, <a href="#morson-dashboard">Morson Dashboard</a></span></li><li class="used"><b>Leaflet</b><span><a href="#borrow-my-charger">Borrow My Charger</a></span></li><li>React</li><li>Node.js</li></ul></dd></div>
+    <div><dt>Databases</dt><dd><ul class="chips"><li class="used"><b>MySQL</b><span><a href="#collabocraft">CollaboCraft</a>, <a href="#borrow-my-charger">Borrow My Charger</a></span></li><li class="used"><b>SQLite</b><span><a href="#morson-dashboard">Morson Dashboard</a></span></li><li>PostgreSQL</li><li>MongoDB</li></ul></dd></div>
+    <div><dt>Design and methods</dt><dd><ul class="chips"><li class="used"><b>MVC</b><span><a href="#collabocraft">CollaboCraft</a>, <a href="#borrow-my-charger">Borrow My Charger</a>, <a href="#morson-dashboard">Morson Dashboard</a></span></li><li class="used"><b>Object-oriented programming</b><span><a href="#collabocraft">CollaboCraft</a>, <a href="#borrow-my-charger">Borrow My Charger</a>, <a href="#morson-dashboard">Morson Dashboard</a>, <a href="#digital-library">Digital library</a>, <a href="#degree">BSc degree</a></span></li><li class="used"><b>Responsive design</b><span><a href="#collabocraft">CollaboCraft</a>, <a href="#borrow-my-charger">Borrow My Charger</a>, <a href="#morson-dashboard">Morson Dashboard</a>, <a href="#portfolio-v1">My first portfolio</a></span></li><li class="used"><b>Interface design</b><span><a href="#borrow-my-charger">Borrow My Charger</a>, <a href="#medical-check-in">Medical centre check-in</a></span></li><li class="used"><b>Agile and Scrum</b><span><a href="#morson-dashboard">Morson Dashboard</a>, <a href="#degree">BSc degree</a></span></li></ul></dd></div>
+    <div><dt>Cybersecurity</dt><dd><ul class="chips"><li class="used"><b>Penetration testing</b><span><a href="#penetration-testing">Penetration test</a></span></li><li class="used"><b>Vulnerability assessment</b><span><a href="#penetration-testing">Penetration test</a></span></li><li class="used"><b>Digital forensics</b><span><a href="#digital-forensics">Forensics case</a></span></li><li class="used"><b>Security auditing</b><span><a href="#security-audit">Security audit</a></span></li><li class="used"><b>Network security</b><span><a href="#security-audit">Security audit</a>, <a href="#network-security">Networking study</a>, <a href="#degree">BSc degree</a></span></li><li class="used"><b>Secure web development</b><span><a href="#collabocraft">CollaboCraft</a>, <a href="#borrow-my-charger">Borrow My Charger</a>, <a href="#morson-dashboard">Morson Dashboard</a></span></li></ul></dd></div>
+    <div><dt>Security tools and standards</dt><dd><ul class="chips"><li class="used"><b>Metasploit</b><span><a href="#penetration-testing">Penetration test</a></span></li><li class="used"><b>Nmap</b><span><a href="#penetration-testing">Penetration test</a></span></li><li class="used"><b>sqlmap</b><span><a href="#penetration-testing">Penetration test</a></span></li><li class="used"><b>Autopsy</b><span><a href="#digital-forensics">Forensics case</a></span></li><li class="used"><b>FTK Imager</b><span><a href="#digital-forensics">Forensics case</a></span></li><li class="used"><b>ISO 27001</b><span><a href="#security-audit">Security audit</a></span></li><li class="used"><b>PCI DSS</b><span><a href="#security-audit">Security audit</a></span></li></ul></dd></div>
+    <div><dt>Working with people</dt><dd><ul class="chips"><li class="used"><b>Leadership</b><span><a href="#morson-dashboard">Morson Dashboard</a>, <a href="#tesco">Tesco</a></span></li><li class="used"><b>Problem solving</b><span><a href="#tesco">Tesco</a></span></li><li class="used"><b>Communication</b><span><a href="#morson-dashboard">Morson Dashboard</a>, <a href="#tesco">Tesco</a>, <a href="#barclays">Barclays</a></span></li></ul></dd></div>
+    <div><dt>Tools and platforms</dt><dd><ul class="chips"><li class="used"><b>Git</b><span><a href="#morson-dashboard">Morson Dashboard</a></span></li><li class="used"><b>Linux</b><span><a href="#penetration-testing">Penetration test</a>, <a href="#network-security">Networking study</a></span></li><li>Jira</li><li>Figma</li></ul></dd></div>
   </dl>
 </section>
 
@@ -171,7 +291,7 @@
   <div class="band"><h2 id="h-contact">Let’s talk</h2><p>I’m open to roles, new projects and ideas. LinkedIn is the best place to reach me.</p><p class="go"><a class="btn" href="https://linkedin.com/in/muhammad-asif-rabnawaz" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="btn quiet" href="https://github.com/asif-cs" target="_blank" rel="noopener noreferrer">GitHub</a></p></div>
 </section>
 </main>
-<footer><div class="band"><p>© 2026 Asif Rabnawaz. Updated 23 December 2026.</p>
+<footer><div class="band"><p>© 2026 Asif Rabnawaz. Updated 24 December 2026.</p>
 <p>No cookies, no trackers, and nothing loaded from other sites. A content security policy enforces it.</p></div></footer>
 </body>
 </html>

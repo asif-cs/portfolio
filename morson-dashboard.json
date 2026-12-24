@@ -1,7 +1,7 @@
 {
-  "title": "Hack Camp",
+  "title": "Morson Dashboard",
   "headline": "Slides for office screens, safe to leave running",
-  "description": "Case study of Hack Camp: a PHP and SQLite app for building slides in the browser and playing them on office screens, and how it protects the screens everyone can see.",
+  "description": "Case study of Morson Dashboard: a PHP and SQLite app for building slides in the browser and playing them on office screens, and how it protects the screens everyone can see.",
   "summary": "An editor for building slides, and a player that shows them on any screen with a browser. PHP and SQLite, with no build step and no internet needed at runtime.",
   "repo": "https://github.com/asif-cs/morson-dashboard",
   "facts": [
@@ -15,7 +15,7 @@
     ],
     [
       "Since then",
-      "I’ve upgraded it step by step"
+      "Upgraded throughout the last year"
     ],
     [
       "Built with",
@@ -23,32 +23,34 @@
     ]
   ],
   "path": {
-    "title": "From the editor to the wall",
-    "intro": "A screen in reception needs no login, so everything has to be safe before it gets there.",
+    "title": "Follow a slide to the wall",
+    "intro": "This is a small model of the app. Change the slide and save it, then cut off the API or the server and see what the screen does.",
+    "heading": "Welcome, <b onclick=\"steal()\">visitors</b><img src=\"x\" onerror=\"steal()\">",
+    "figure": "{visitors.today} signed in today",
     "steps": [
       [
         "Edit",
-        "Drag, type and connect live figures. Each finished change is one undo step.",
+        "The heading arrives with an attack in it. Leave it there, or write your own.",
         "assets/js/core/app-state.js"
       ],
       [
         "Clean",
-        "The server rebuilds the slide from an allowlist of tags, styles and addresses.",
+        "The server keeps only the tags, styles and addresses on its allowlist.",
         "app/Sanitizer.php"
       ],
       [
         "Store",
-        "SQLite keeps the slide with a revision number, so an outdated save is refused.",
+        "Every save gets a new revision number, so an outdated copy can be refused.",
         "app/SlideRepository.php"
       ],
       [
         "Fill",
-        "The server fetches live data and puts finished values into the slide.",
+        "The server asks the API and fills in the figure. If the API fails, the last value stays.",
         "app/LiveData.php"
       ],
       [
         "Play",
-        "Screens check for edits every 15 seconds, and keep playing if the server goes away.",
+        "Screens check for edits every 15 seconds. Here it’s every 3. If the server goes away, they play on.",
         "assets/js/dashboard/player.js"
       ]
     ]
@@ -104,7 +106,7 @@
   },
   "tests": {
     "title": "{n} checks, all passing",
-    "intro": "One square per check. The suite starts its own server on temporary data and sends it real requests, hostile ones included. Last run on 23 December 2026.",
+    "intro": "One square per check. The suite starts its own server on temporary data and sends it real requests, hostile ones included. Last run on 24 December 2026.",
     "groups": [
       [
         "Live data",
