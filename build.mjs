@@ -343,6 +343,16 @@ const study = `<section class="study-top"><div class="band">
 <section class="contact" aria-labelledby="h-next"><div class="band"><h2 id="h-next">${esc(d.contact.title)}</h2><p>${esc(d.contact.intro)}</p><p class="go">${reach}<a class="btn quiet" href="index.html#projects">More projects</a></p></div></section>
 `;
 
+// The page for a wrong address: a wall screen with nothing on it, and ways back to the first projects and the security work.
+const ways = [...d.projects.items.slice(0, 3).map(p => [p.id, p.title, p.id]), [d.security.id, d.security.title, 'penetration-testing']];
+const lost = `<section class="band lost">
+  <div><h1>There’s nothing at this address</h1><p class="big">The link may be old, or mistyped.</p><p class="go"><a class="btn" href="/index.html">Go to the home page</a></p></div>
+  <div class="tv" aria-hidden="true"><div class="glass"><b>404</b><span>Nothing is scheduled here</span></div></div>
+  <nav aria-labelledby="h-ways"><h2 id="h-ways">Or try one of these</h2><ul>${each(ways, ([id, title, thumb]) =>
+    `<li><a href="/index.html#${esc(id)}"><img src="/${image(`media/img/thumb-${thumb}.svg`)}" width="360" height="240" alt="">${esc(title)}</a></li>`)}</ul></nav>
+</section>
+`;
+
 const out = {
   'index.html': page({ title: meta.siteName, description: meta.siteDescription, body: home, under: true, scripts: ['sanitizer', 'demos', 'audit'],
     nav: [['Projects', '#projects'], ['Security', `#${d.security.id}`], ['Timeline', '#experience'], ['Skills', '#skills'], ['Contact', '#contact']] }),
@@ -350,7 +360,7 @@ const out = {
     nav: [['Model', '#path'], ['Security', '#security'], ['Tests', '#tests']] }),
   // Served from any address, so its links start at the site root.
   '404.html': page({ title: `Page not found, ${name}`, description: 'This page does not exist.', path: '404.html', at: '/', noindex: true, nav: [['Projects', '/index.html#projects'], ['Contact', '/index.html#contact']],
-    body: '<section class="band lost"><h1>There’s nothing at this address</h1><p class="big">The link may be old, or mistyped.</p><p class="go"><a class="btn" href="/index.html">Go to the home page</a></p></section>\n' })
+    body: lost })
 };
 for (const [f, html] of Object.entries(out)) {
   writeFileSync(new URL(f, root), html);
