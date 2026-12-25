@@ -35,10 +35,6 @@ const demos = {
     <div class="acts">${each(['Read', 'Edit', 'Share', 'Delete'], a => `<button type="button" data-act="${a}">${a}</button>`)}</div>
     <ol class="log" data-log aria-live="polite" aria-label="Access log"><li>Access log: nothing requested yet</li></ol>`,
 
-  chargers: () => `
-    <canvas tabindex="0" role="img" aria-label="1,000 mock chargers scattered across a field. Use the arrow keys to move the search point."></canvas>
-    <div class="found"><ol data-near></ol><p><button type="button" data-gen>Generate a new 1,000</button> <span data-time></span></p></div>`,
-
   checkin: () => `
     <div class="seg" role="radiogroup" aria-labelledby="lang-name"><p class="name sr" id="lang-name">Language</p>
       <label><input type="radio" name="lang" value="en" checked><span>English</span></label>
@@ -141,8 +137,9 @@ const project = p => {
   const look = p.editor ? scene() : '';
   const demo = p.demo ? `<div class="demo ${esc(p.demo)}" data-demo="${esc(p.demo)}" role="group" aria-label="Working model: ${esc(p.title)}">${demos[p.demo]()}
       <p class="hint">${esc(p.demoHint)}</p></div>` : '';
+  const alone = !demo && !p.mock && !p.media?.length; // Nothing to sit beside the text, so it takes the full width.
   return `
-  <details class="project${p.editor ? ' wide' : ''}" id="${esc(p.id)}">
+  <details class="project${p.editor || alone ? ' wide' : ''}" id="${esc(p.id)}">
     <summary><img src="${image(`media/img/thumb-${p.id}.svg`)}" width="360" height="240" alt="" loading="lazy">
       <h3>${esc(p.title)}</h3><p>${esc(p.line)}</p>${p.year ? `<span class="year">${esc(p.year)}</span>` : ''}</summary>
     <div class="inside">

@@ -49,69 +49,6 @@
       paint();
     },
 
-    /* Borrow My Charger: 1,000 generated entries and a nearest-five search. */
-    chargers(box) {
-      const cv = box.querySelector('canvas'), ctx = cv.getContext('2d');
-      const near = box.querySelector('[data-near]'), time = box.querySelector('[data-time]');
-      let rows = [], at = { x: .56, y: .46 }, w = 1, h = 1;
-      const generate = () => {
-        const t = performance.now();
-        const towns = Array.from({ length: 9 }, () => [Math.random(), Math.random(), .05 + Math.random() * .13]);
-        const spread = () => Math.random() + Math.random() + Math.random() - 1.5;
-        const inside = v => (v > .01 && v < .99 ? v : Math.random());
-        rows = Array.from({ length: 1000 }, (_, i) => {
-          const [x, y, r] = towns[i % 9], loose = i % 4 === 0;
-          return {
-            id: String(i + 1).padStart(4, '0'), kw: [3.6, 7.4, 22][Math.floor(Math.random() * 3)], price: 80 + Math.floor(Math.random() * 28) * 10,
-            x: loose ? Math.random() : inside(x + spread() * r * 1.6), y: loose ? Math.random() : inside(y + spread() * r * 2)
-          };
-        });
-        time.textContent = `Made in ${Math.max(.1, performance.now() - t).toFixed(1)} ms`;
-      };
-      const draw = () => {
-        const best = rows.map(r => ({ r, d: Math.hypot((r.x - at.x) * w, (r.y - at.y) * h) })).sort((a, b) => a.d - b.d).slice(0, 5);
-        const dot = (x, y, s, c) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, s, 0, 7); ctx.fill(); };
-        ctx.clearRect(0, 0, w, h);
-        for (const r of rows) dot(r.x * w, r.y * h, 1.7, '#ffffff80');
-        const X = at.x * w, Y = at.y * h;
-        ctx.strokeStyle = '#93aaff'; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.arc(X, Y, best[4].d + 7, 0, 7); ctx.stroke();
-        for (const { r } of best) {
-          ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(r.x * w, r.y * h); ctx.stroke();
-          dot(r.x * w, r.y * h, 4.5, '#93aaff');
-        }
-        dot(X, Y, 7, '#1b1c19'); dot(X, Y, 4, '#fff');
-        near.replaceChildren(...best.map(({ r }) => {
-          const li = el('li');
-          li.append(el('b', `Charger ${r.id}`), el('span', `${r.kw} kW`), el('span', `£${(r.price / 100).toFixed(2)}/hour`));
-          return li;
-        }));
-      };
-      // Drawing waits a frame, because it changes sizes that are still being measured.
-      const fit = new ResizeObserver(() => requestAnimationFrame(() => {
-        const s = Math.min(devicePixelRatio || 1, 2);
-        w = cv.clientWidth; h = cv.clientHeight;
-        if (!w || !h) return;
-        cv.width = w * s; cv.height = h * s; ctx.setTransform(s, 0, 0, s, 0, 0);
-        draw();
-      }));
-      const keep = v => Math.min(.99, Math.max(.01, v));
-      const move = e => { const r = cv.getBoundingClientRect(); at = { x: keep((e.clientX - r.x) / r.width), y: keep((e.clientY - r.y) / r.height) }; draw(); };
-      cv.addEventListener('click', move);
-      cv.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && e.buttons) move(e); });
-      cv.addEventListener('keydown', e => {
-        const s = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
-        if (!s) return;
-        e.preventDefault();
-        at = { x: keep(at.x + s[0] * .03), y: keep(at.y + s[1] * .03) };
-        draw();
-      });
-      box.querySelector('[data-gen]').addEventListener('click', () => { generate(); draw(); });
-      generate();
-      draw(); // Fills the list now, so the project does not grow after it opens.
-      fit.observe(cv);
-    },
-
     /* Medical check-in: one screen, two languages. */
     checkin(box) {
       const words = {

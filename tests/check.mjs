@@ -120,14 +120,13 @@ const inPage = async width => {
     ok(/^5 of 5/.test($('[data-tally]').textContent), `the policy test said: ${$('[data-tally]').textContent}`);
     ok(/ 0 from other sites, 0 cookies/.test($('[data-tally]').textContent), 'something loaded from another site, or a cookie was set');
 
-    ok(await until(() => $('[data-near] li')), 'the models did not open');
+    ok(await until(() => $('[data-act=Share].locked')), 'the models did not open');
     const act = n => { $(`[data-act=${n}]`).click(); return $('[data-log] b').textContent; };
     ok(act('Edit') === 'Allowed' && act('Share') === 'Denied', 'CollaboCraft: a guest has the wrong permissions');
     $('[name=role][value=Stranger]').click();
     ok(act('Read') === 'Denied', 'CollaboCraft: a stranger can read the note');
     $('[name=role][value=Owner]').click();
     ok(act('Share') === 'Allowed', 'CollaboCraft: an owner cannot share');
-    ok(document.querySelectorAll('[data-near] li').length === 5, 'Borrow My Charger: not five results');
     type($('#library-search'), 'film');
     ok(document.querySelectorAll('[data-shelf] li').length === 3, 'Digital library: search is wrong');
     const said = d => $(`[data-demo=${d}] [data-verdict]`).textContent;
