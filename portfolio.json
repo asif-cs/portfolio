@@ -3,7 +3,7 @@
     "siteName": "Asif Rabnawaz",
     "siteDescription": "Asif Rabnawaz is a Computer Science with Cybersecurity graduate (First-Class Honours, University of Salford) looking for a software development or cybersecurity role.",
     "siteUrl": "",
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-25"
   },
   "personalInfo": {
     "firstName": "Asif",
@@ -106,13 +106,14 @@
         "links": [
           {
             "name": "Live demo",
-            "url": "#"
+            "url": "https://borrowmycharger.vercel.app/index.php?page=chargePoints"
           },
           {
             "name": "Source code",
-            "url": "#"
+            "url": "https://github.com/asif-cs/borrowMyCharger"
           }
         ],
+        "note": "The live version is altered for demonstration: it runs on Vercel with a small SQLite database and 300 made-up charge points, instead of the original MySQL. To sign in, press “Use demo account” and type the captcha.",
         "demo": "chargers",
         "demoHint": "Click anywhere to find the five nearest chargers.",
         "media": []

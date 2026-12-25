@@ -148,7 +148,7 @@ const project = p => {
     <div class="inside">
       <div class="told">${p.role ? `<p class="role">${esc(p.role)}</p>` : ''}<p>${esc(p.summary)}</p>
         <ul class="points">${each(p.points, x => `<li>${esc(x)}</li>`)}</ul>
-        <ul class="chips">${each(p.tags, t => `<li>${esc(t)}</li>`)}</ul>${links.length ? `<p class="go">${each(links, button)}</p>` : ''}</div>
+        <ul class="chips">${each(p.tags, t => `<li>${esc(t)}</li>`)}</ul>${links.length ? `<p class="go">${each(links, button)}</p>` : ''}${p.note && links.length ? `<p class="note">${esc(p.note)}</p>` : ''}</div>
       ${look}${each(p.media || [], media)}${demo}${p.mock ? mock(p) : ''}${p.editor ? attack : ''}
     </div>
   </details>`;

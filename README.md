@@ -11,7 +11,7 @@ A static site with no dependencies. The home page's content is in `portfolio.jso
 To publish, upload the three HTML files, the CV PDF, `css/`, `js/`, `fonts/`, `media/vid/` and the images the pages use in `media/img/`
 (`portrait-*`, `morson-dashboard-*`, `thumb-*`, `morson-poster.webp`, `qr.svg`, `icon.svg`, `share.jpg`). On Vercel, `vercel.json` adds the security headers, and `.vercelignore` leaves out everything else.
 
-- **Links:** any link whose URL is `#` stays hidden until you give it an `https://` address. The build lists what is missing.
+- **Links:** any link whose URL is `#` stays hidden until you give it an `https://` address. The build lists what is missing. A project's optional `note` appears under its links, but not on the CV.
 - **Real screenshots or video:** add them to a project's `media`:
   `{ "type": "image", "src": "media/img/x.webp", "alt": "What it shows", "caption": "Optional" }`.
   Use `"type": "video"` for video, with an optional `"poster"`.
