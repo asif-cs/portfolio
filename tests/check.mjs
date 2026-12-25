@@ -93,8 +93,9 @@ const inPage = async width => {
       await wait(40);
       const top = row.getBoundingClientRect().top;
       row.click();
-      const jump = row.getBoundingClientRect().top - top;
+      const jump = row.getBoundingClientRect().top - top, tall = document.documentElement.scrollHeight;
       await wait(80);
+      ok(document.documentElement.scrollHeight === tall, `${b.id}: the page changes size while it scrolls, which shakes on phones`);
       ok(b.open && boxes.filter(x => x.open).length === 1, `${b.id}: opening it did not close the others`);
       ok(Math.abs(jump) < 2, `${b.id}: the row jumped ${Math.round(jump)}px when it opened`);
       const seen = () => { const r = b.getBoundingClientRect(); return Math.abs(r.top - 88) < 2 && !b.querySelector('.inside').getAnimations().length; };

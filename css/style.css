@@ -107,7 +107,7 @@ main > :first-child:not(.hero) { padding-top: 72px; }
 /* Projects: a list of short rows. Each opens for its details and working model. */
 .projects { border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); }
 .project + .project { border-top: 1px solid var(--line); }
-.project > summary { display: grid; grid-template-columns: 132px minmax(0, 4fr) minmax(0, 6fr) 7.6rem 44px; align-items: center; gap: 0 clamp(16px, 2.2vw, 30px); padding: 12px clamp(12px, 1.5vw, 20px) 12px 12px; list-style: none; cursor: pointer; }
+.project > summary { display: grid; grid-template-columns: 132px minmax(0, 4fr) minmax(0, 6fr) 7.6rem 44px; align-items: center; gap: 0 clamp(16px, 2.2vw, 30px); padding: 12px clamp(12px, 1.5vw, 20px) 12px 12px; list-style: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .project > summary::-webkit-details-marker { display: none; }
 .project:first-child > summary { border-radius: var(--r) var(--r) 0 0; }
 .project:last-child:not([open]) > summary { border-radius: 0 0 var(--r) var(--r); }
@@ -120,6 +120,8 @@ summary::after { content: ""; grid-column: 5; grid-row: 1; width: 44px; height: 
 .project > summary:hover::after { background-color: var(--tint); }
 [open] > summary::after { transform: rotate(45deg); }
 .inside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px clamp(20px, 3vw, 44px); align-items: start; padding: 6px 12px 12px; }
+@media screen and (prefers-reduced-motion: no-preference) { [open] > .inside { animation: appear .4s ease-out; } }
+@keyframes appear { from { opacity: 0; } }
 .told { padding: clamp(10px, 1.6vw, 22px) clamp(4px, 1vw, 12px) 14px; }
 .told > p { font-size: 1.12rem; line-height: 1.5; }
 .told > .role { margin-bottom: 6px; color: var(--accent); font-weight: 500; }
@@ -590,7 +592,8 @@ html:not(.js) .rig { margin-top: 24px; }
 /* Large monitors: the whole design grows, instead of floating in the middle. */
 @media (min-width: 1700px) { :root { font-size: 18px; --wide: 1440px; --stage: 1920px; } }
 @media (min-width: 2200px) { :root { font-size: 21px; --wide: 1760px; --stage: 2400px; } }
-@media (hover: none) { .btn:hover { background: var(--ink); color: var(--bg); } .btn.quiet:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink); } }
+/* Touch screens keep :hover after a tap, so the hover colours are undone there. */
+@media (hover: none) { .project > summary:hover::after { background-color: var(--well); } .project > summary:active::after { background-color: var(--tint); } .btn:hover { background: var(--ink); color: var(--bg); } .btn.quiet:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink); } }
 @media (forced-colors: active) { .bar .span { fill: CanvasText; } .bar .in { fill: Canvas; } .seg :checked + span { outline: 2px solid Highlight; } .checks s { background: CanvasText; } }
 
 /* Printed, the page is a CV. */

@@ -34,25 +34,6 @@
     const moved = still.getBoundingClientRect().top - top;
     if (moved) scrollBy({ top: moved, behavior: 'instant' });
   };
-  /* An opened project unfolds while its title slides up under the menu, which leaves the most room for the rest.
-     The browser's own smooth scroll is too short in Safari, and starts only after the project has popped open. */
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  let gliding = 0;
-  const stop = () => { cancelAnimationFrame(gliding); };
-  for (const input of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(input, stop, { passive: true });
-  const unfold = box => {
-    stop();
-    if (calm.matches) { box.scrollIntoView({ behavior: 'instant' }); return; }
-    const inside = box.querySelector('.inside'), time = 700;
-    inside.animate([{ height: 0, opacity: 0, overflow: 'clip' }, { height: `${inside.offsetHeight}px`, opacity: 1, overflow: 'clip' }], { duration: time, easing: 'cubic-bezier(.3, 0, .1, 1)' });
-    const from = box.getBoundingClientRect().top, to = parseFloat(getComputedStyle(root).scrollPaddingTop), start = performance.now();
-    const step = now => {
-      const t = Math.min(1, Math.max(0, now - start) / time), eased = t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
-      scrollBy({ top: box.getBoundingClientRect().top - (from + (to - from) * eased), behavior: 'instant' });
-      if (t < 1) gliding = requestAnimationFrame(step);
-    };
-    gliding = requestAnimationFrame(step);
-  };
   for (const box of document.querySelectorAll('.project')) {
     const row = box.querySelector('summary');
     row.addEventListener('click', e => {
@@ -60,7 +41,8 @@
       e.preventDefault();
       only(box, row);
       box.open = true;
-      unfold(box);
+      // The browser does the scrolling, and only once the project has its full height. Resizing it on the way shakes on phones.
+      requestAnimationFrame(() => box.scrollIntoView());
     });
     // Browsers can also open one by themselves, for a word found with the page search.
     box.addEventListener('toggle', () => { if (box.open) only(box, row); });
@@ -91,6 +73,7 @@
   addEventListener('afterprint', () => { opened.forEach(d => { d.open = false; }); printing = false; });
 
   /* Wall screens play their slides, only while visible, and never if motion is unwelcome. */
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
   for (const wall of document.querySelectorAll('[data-player]')) {
     const slides = [...wall.querySelectorAll('img')], button = wall.querySelector('button');
     let at = 0, playing = !calm.matches, seen = false, timer;
