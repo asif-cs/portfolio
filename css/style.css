@@ -592,13 +592,16 @@ main > .lost:first-child { padding-top: clamp(112px, 9.5vw, 170px); }
 @media (max-width: 480px) { .top nav [href='#contact'] { display: none; } }
 @media (max-width: 380px) { .project > summary { grid-template-columns: 60px minmax(0, 1fr) 36px; } summary img { width: 60px; height: 60px; } .used a { white-space: normal; } .seg span { padding: 0 6px; } }
 @media (max-width: 319px) { .top nav a { padding: 0 3px; font-size: .78rem; } #theme { width: 40px; padding: 10px; } }
-/* The light theme swaps the hero's shade for a pale mist. It is thicker than the shade, because dark text has to clear a dark jacket. */
+/* The light theme swaps the hero's shade for a pale mist, thickest behind the text and thinning out slowly in small, eased steps.
+   Dark text has to clear a dark jacket, so check its contrast before making the mist any thinner. */
 @media screen {
-  [data-theme=light] .hero { --ink: #171815; --bg: #f0f0ec; --accent: #2247d8; --on-accent: #fff; }
-  [data-theme=light] .hero::after { background: linear-gradient(0deg, #f0f0ec 1%, #f0f0ec00 30%), linear-gradient(80deg, #f0f0ecf5 12%, #f0f0ece0 42%, #f0f0ec00 63%); }
+  [data-theme=light] .hero { --ink: #171815; --bg: #f0f0ec; --accent: #2247d8; --on-accent: #fff;
+    --mist: #f0f0ecdb, #f0f0ecd1 25%, #f0f0ecb8 42%, #f0f0ec8c 58%, #f0f0ec4d 74%, #f0f0ec1a 88%, #f0f0ec00;
+    --rise: #f0f0ec 1%, #f0f0ecbf 9%, #f0f0ec66 20%, #f0f0ec24 31%, #f0f0ec00 42%; }
+  [data-theme=light] .hero::after { background: linear-gradient(0deg, var(--rise)), radial-gradient(96% 100% at 0 82%, var(--mist)); }
 }
-@media screen and (min-width: 601px) and (max-width: 1100px) { [data-theme=light] .hero::after { background: linear-gradient(0deg, #f0f0ec 1%, #f0f0ec00 36%), linear-gradient(48deg, #f0f0ecfa 14%, #f0f0ece6 44%, #f0f0ec00 64%); } }
-@media screen and (max-width: 600px) { [data-theme=light] .hero::after { background: linear-gradient(0deg, #f0f0ec 34%, #f0f0ece6 48%, #f0f0ec00 61%); } }
+@media screen and (min-width: 601px) and (max-width: 1100px) { [data-theme=light] .hero::after { background: linear-gradient(0deg, var(--rise)), radial-gradient(104% 100% at 0 76%, var(--mist)); } }
+@media screen and (max-width: 600px) { [data-theme=light] .hero::after { background: linear-gradient(0deg, #f0f0ec 34%, #f0f0ece0 46%, #f0f0ecad 53%, #f0f0ec66 60%, #f0f0ec26 68%, #f0f0ec00 78%); } }
 /* A phone on its side: everything in the opening view, and no bar taking up the height. */
 @media (max-height: 520px) and (min-width: 601px) {
   .top { position: relative; top: 0; }
