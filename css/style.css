@@ -92,7 +92,7 @@ main > :first-child:not(.hero) { padding-top: 72px; }
 .skip:focus { transform: none; }
 
 /* Hero: the photo sits on the right. Its two outer edges, stretched, carry its sky and water to the edges of the page. */
-.hero { --ink: #fff; --bg: #10110f; --accent: #9db1ff; --on-accent: #0f1533; position: relative; display: grid; align-items: end; height: min(100svh, 65rem, 72vw); min-height: 560px; overflow: hidden; background: url(../media/img/portrait-left.webp) 0 0 / 100% calc(100% - 2px) no-repeat #10110f; color: #fff; }
+.hero { --ink: #fff; --bg: #10110f; --accent: #9db1ff; --on-accent: #0f1533; position: relative; display: grid; align-items: end; height: min(100svh, 65rem, 72vw); min-height: 560px; overflow: hidden; background: url(../media/img/portrait-left.webp) 0 0 / 100% calc(100% - 2px) no-repeat var(--bg); color: var(--ink); }
 .hero picture { position: absolute; inset: 0 max(0px, calc((100vw - var(--stage)) / 2)) 0 auto; aspect-ratio: 2048 / 1832; height: calc(100% - 2px); max-width: 100%; -webkit-mask: linear-gradient(90deg, #0000, #000 24%); mask: linear-gradient(90deg, #0000, #000 24%); }
 .hero img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 0; }
 .hero::after { content: ""; position: absolute; inset: 0 0 -1px; background: linear-gradient(0deg, #10110f 1%, #10110f00 36%), linear-gradient(80deg, #10110fe6, #10110f96 36%, #10110f00 64%); }
@@ -549,7 +549,7 @@ html:not(.js) .rig { margin-top: 24px; }
   .top .home[href='#home'] { display: none; }
   .top nav { flex: 1; justify-content: space-between; gap: 0; }
   .top nav a { padding: 0 clamp(5px, 2.6vw, 12px); font-size: clamp(.84rem, 4vw, .97rem); }
-  .hero { --photo: max(96vw, min(116vw, 56svh)); height: auto; min-height: min(100svh, 860px); background: #10110f; }
+  .hero { --photo: max(96vw, min(116vw, 56svh)); height: auto; min-height: min(100svh, 860px); background: var(--bg); }
   .hero picture { inset: 0 0 auto; width: 100%; height: calc(var(--photo) + 48px); -webkit-mask: linear-gradient(#000 70%, #0000); mask: linear-gradient(#000 70%, #0000); aspect-ratio: auto; }
   .hero::after { background: linear-gradient(0deg, #10110f 24%, #10110f00 68%); }
   .plate { padding-top: calc(var(--photo) * .8 + 40px); }
@@ -578,6 +578,13 @@ html:not(.js) .rig { margin-top: 24px; }
 @media (max-width: 480px) { .top nav [href='#contact'] { display: none; } }
 @media (max-width: 380px) { .project > summary { grid-template-columns: 60px minmax(0, 1fr) 36px; } summary img { width: 60px; height: 60px; } .used a { white-space: normal; } .seg span { padding: 0 6px; } }
 @media (max-width: 319px) { .top nav a { padding: 0 3px; font-size: .78rem; } #theme { width: 40px; padding: 10px; } }
+/* The light theme swaps the hero's shade for a pale mist. It is thicker than the shade, because dark text has to clear a dark jacket. */
+@media screen {
+  [data-theme=light] .hero { --ink: #171815; --bg: #f0f0ec; --accent: #2247d8; --on-accent: #fff; }
+  [data-theme=light] .hero::after { background: linear-gradient(0deg, #f0f0ec 1%, #f0f0ec00 30%), linear-gradient(80deg, #f0f0ecf5 12%, #f0f0ece0 42%, #f0f0ec00 63%); }
+}
+@media screen and (min-width: 601px) and (max-width: 1100px) { [data-theme=light] .hero::after { background: linear-gradient(0deg, #f0f0ec 1%, #f0f0ec00 36%), linear-gradient(48deg, #f0f0ecfa 14%, #f0f0ece6 44%, #f0f0ec00 64%); } }
+@media screen and (max-width: 600px) { [data-theme=light] .hero::after { background: linear-gradient(0deg, #f0f0ec 34%, #f0f0ece6 48%, #f0f0ec00 66%); } }
 /* A phone on its side: everything in the opening view, and no bar taking up the height. */
 @media (max-height: 520px) and (min-width: 601px) {
   .top { position: relative; top: 0; }
@@ -606,10 +613,10 @@ html:not(.js) .rig { margin-top: 24px; }
   .print-only { display: block; }
   details::details-content { display: block; content-visibility: visible; }
   .hero, .projects, .project, .inside, .about, .wide .told { display: block; height: auto; min-height: 0; overflow: visible; }
-  /* A graduate's CV leads with the degree. */
+  /* A graduate's CV leads with the degree, then goes back to newest first. */
   main, .stops { display: flex; flex-direction: column; }
   main > * { width: 100%; margin-inline: 0; }
-  .education { order: -1; }
+  #degree { order: -1; }
   .hero, .about { order: -2; }
   #experience { order: -1; }
   .plate { padding: 0; max-width: none; }
@@ -627,7 +634,8 @@ html:not(.js) .rig { margin-top: 24px; }
   .project, .stops > li { break-inside: avoid; margin-bottom: 5pt; }
   #skills { break-inside: avoid; }
   .project > summary, .project:first-child > summary { display: flex; justify-content: space-between; gap: 14pt; padding: 0; }
-  .year { font-size: inherit; color: #444; }
+  /* Plain digits: with tabular ones, software reading the PDF loses the 3s and 4s. */
+  .year { font-size: inherit; color: #444; font-variant-numeric: normal; }
   .told { padding: 0; }
   .told > p, .told > .role, .told .points, .wide .told .points, .wide .told .chips { margin: 1pt 0; font-size: inherit; line-height: inherit; color: #000; }
   .told > .role { color: #444; font-weight: 400; }

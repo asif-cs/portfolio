@@ -5,7 +5,10 @@
   /* Theme: dark unless the visitor chooses light. */
   const toggle = $('#theme');
   const isDark = () => root.dataset.theme !== 'light';
-  const sync = () => toggle.setAttribute('aria-pressed', isDark());
+  const sync = () => {
+    toggle.setAttribute('aria-pressed', isDark());
+    $('meta[name=theme-color]').content = isDark() ? '#10110f' : '#f0f0ec'; // colours the browser's own bar on some phones
+  };
   toggle.addEventListener('click', () => {
     root.dataset.theme = isDark() ? 'light' : 'dark';
     try { localStorage.setItem('theme', root.dataset.theme); } catch { /* choice lasts for this visit */ }
