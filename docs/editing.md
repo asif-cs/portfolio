@@ -1,6 +1,6 @@
 # Editing and publishing
 
-Change the text in `portfolio.json` (home page and CV) or `morson-dashboard.json` (case study), then:
+Change the text in `portfolio.json`, which the home page and the CV share, then:
 
 1. Run `node build.mjs`. It lists any links still missing an address, and says if the CV is out of date.
 2. If it is, run `node build.mjs --cv`.
@@ -13,9 +13,9 @@ On Vercel, `vercel.json` adds the security headers, and `.vercelignore` leaves o
 
 To upload by hand, copy:
 
-- `index.html`, `morson-dashboard.html`, `404.html` and `asif-rabnawaz-cv.pdf`
-- the folders `css/`, `js/`, `fonts/` and `media/vid/`
-- from `media/img/`: `portrait-*`, `morson-dashboard-*`, `thumb-*`, `morson-poster.webp`, `qr.svg`, `icon.svg` and `share.jpg`
+- `index.html`, `404.html` and `asif-rabnawaz-cv.pdf`
+- the folders `css/`, `js/` and `fonts/`
+- from `media/img/`: `portrait-*`, `morson-dashboard-*`, `thumb-*`, `qr.svg`, `icon.svg` and `share.jpg`
 
 Once the site has an address, put it in `siteUrl` in `portfolio.json`, so that shared links show a preview image.
 
@@ -64,10 +64,6 @@ Each project is a closed row that opens.
 - The degree comes first, then the rest of the timeline, newest first.
 - To fit two pages, coursework keeps only its points, and the three oldest projects only their summary (`@media print` in `css/style.css`).
 
-### Case study test counts
-
-The squares come from `tests.groups` in `morson-dashboard.json`. Update them after running Morson Dashboard's own tests.
-
 ## Replacing the photo
 
 The original is `media/img/new.jpeg`. A new photo needs all of these made again:
@@ -84,5 +80,5 @@ The original is `media/img/new.jpeg`. A new photo needs all of these made again:
 
 - **Security policy:** adding analytics or an embed means changing `csp` in `build.mjs` and the header in `vercel.json`. The tests fail if the two differ. "Try to break it" (`js/audit.js`) tests the policy in the visitor's browser.
 - **Sanitiser:** `js/sanitizer.js` is a port of Morson Dashboard's `app/Sanitizer.php`. If the PHP rules change, change the lists at the top to match, then run `node tests/sanitizer.mjs`. The 5,000 mentioned on the site comes from that test.
-- **Working models:** the markup is in `build.mjs` and the behaviour in `js/demos.js`. The case study's model fills in figures the way `JsonApi.php` does.
+- **Working models:** the markup is in `build.mjs` and the behaviour in `js/demos.js`. A project names its model in `demo`, and `demoHint` is the line under it.
 - **Opening a project:** this closes the others (`only` in `js/site.js`) and scrolls its title to the top. It takes its full height at once and fades in, because resizing the page while it scrolls shakes on phones. Links to a project open it, and printing opens them all.

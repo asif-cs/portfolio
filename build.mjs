@@ -1,11 +1,10 @@
-// Renders portfolio.json and morson-dashboard.json into index.html, morson-dashboard.html and 404.html. No dependencies: `node build.mjs`
+// Renders portfolio.json into index.html and 404.html. No dependencies: `node build.mjs`
 // `node build.mjs --cv` also prints the home page to a PDF, using the copy of Chrome on this computer.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
 const root = new URL('./', import.meta.url);
 const d = JSON.parse(readFileSync(new URL('portfolio.json', root), 'utf8'));
-const app = JSON.parse(readFileSync(new URL('morson-dashboard.json', root), 'utf8'));
 const { metadata: meta, personalInfo: me } = d;
 const name = `${me.firstName} ${me.lastName}`;
 const warnings = [];
@@ -15,7 +14,7 @@ const each = (list, fn) => list.map(fn).join('');
 
 // A link is only published once it has a real destination.
 const live = (links, owner) => links.filter(({ name, url }) => {
-  if (/^(https:|mailto:)/.test(url) || /^[\w-]+\.html$/.test(url)) return true;
+  if (/^(https:|mailto:)/.test(url)) return true;
   warnings.push(`${owner}: "${name}" has no URL yet, so it is hidden`);
   return false;
 });
@@ -23,8 +22,6 @@ const socials = live(me.socials, 'Social links');
 const link = ({ name, url }) => `<a href="${esc(url)}"${/^https:/.test(url) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(name)}</a>`;
 const button = (l, i) => link(l).replace('<a ', `<a class="btn${i ? ' quiet' : ''}" `);
 const image = src => { if (!existsSync(new URL(src, root))) throw new Error(`${src} does not exist`); return esc(src); };
-
-const file = f => `<a href="${esc(app.repo)}/blob/main/${esc(f)}" target="_blank" rel="noopener noreferrer">${esc(f.split('/').pop())}</a>`;
 
 /* ---------- Project models. Behaviour lives in js/demos.js ---------- */
 const demos = {
@@ -69,29 +66,13 @@ const demos = {
     <div class="share" data-share aria-hidden="true"></div>
     <ol class="nets" data-nets aria-label="Networks, largest first"></ol><p data-total aria-live="polite"></p>`,
 
-  conflict: () => `
-    ${each([['Reception computer', 'Fire drill at 11:30'], ['Your laptop', 'Fire drill at 2pm']], ([who, text], i) => `<div class="desk" data-desk role="group" aria-label="${who}">
-      <label for="desk-${i}">${who}</label><input id="desk-${i}" type="text" maxlength="60" autocomplete="off" value="${text}">
-      <p data-say aria-live="polite"></p><p class="acts"><button type="button" data-save>Save</button></p>
-      <p class="acts" data-ask hidden><button type="button" data-mine>Keep my version</button><button type="button" data-theirs>Load theirs</button></p></div>`)}
-    <div class="stored"><span>On the server</span><b data-stored></b><span data-rev></span></div>`,
-
-  // The app in three places: where slides are edited, the server, and the wall.
-  wall: () => {
-    const [edit, clean, store, fill, play] = app.path.steps.map(([t, x, f]) => `<h3>${esc(t)}</h3><p>${esc(x)} <span class="src">${file(f)}</span></p>`);
-    return `
-    <div class="bench">${edit}
-      <label for="wall-heading">Heading, as HTML</label><textarea id="wall-heading" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off" data-heading>${esc(app.path.heading)}</textarea>
-      <label for="wall-figure">Live figure</label><input id="wall-figure" type="text" maxlength="60" spellcheck="false" autocapitalize="off" autocomplete="off" value="${esc(app.path.figure)}" data-figure>
-      <p class="acts js-only"><button type="button" data-save>Save</button></p><p data-say aria-live="polite"></p></div>
-    <div class="server">
-      <div>${clean}<p class="code" data-cuts></p></div>
-      <div>${store}<p class="code" data-record></p></div>
-      <div>${fill}<p class="code" data-api></p></div>
-      <div class="acts js-only"><button type="button" data-power="api" aria-pressed="true">API <span>on</span></button><button type="button" data-power="server" aria-pressed="true">Server <span>on</span></button><button type="button" data-visitor>Sign in a visitor</button></div></div>
-    <div class="wallside">${play}
-      <div class="tv"><div class="glass wall" data-wall></div></div><p data-status aria-live="polite"></p></div>`;
-  }
+  // Slides are HTML, so this is what stops one from taking over the screen it is shown on.
+  attack: () => `
+    <div class="bench"><label class="find"><span>Attack the screen, or write a slide</span><textarea id="attack-input" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label>
+      <div class="acts" role="group" aria-label="Example attacks">${each([['image', 'Broken image'], ['script', 'Script'], ['cover', 'Fake notice']], ([k, n]) => `<button type="button" data-try="${k}" aria-pressed="false">${n}</button>`)}</div>
+      <div class="seg" role="radiogroup" aria-labelledby="protection-name"><p class="name" id="protection-name">Protection</p>${each(['On', 'Off'], (v, i) => `<label><input type="radio" name="protection" value="${v}"${i ? '' : ' checked'}><span>${v}</span></label>`)}</div>
+      <p class="verdict" data-verdict aria-live="polite"></p></div>
+    <div class="tv"><div class="glass wall" data-wall></div></div>`
 };
 
 const media = m => m.type === 'video'
@@ -102,7 +83,7 @@ const media = m => m.type === 'video'
 const lead = d.projects.items.find(p => p.editor);
 const player = `<div class="tv" data-player role="group" aria-label="Slideshow, as a screen shows it"><div class="glass">${each(lead.screens, (s, i) =>
   `<img src="${image(s.src)}" width="1280" height="720" alt="${esc(s.alt)}" loading="lazy"${i ? '' : ' class="on"'}>`)}</div><button type="button" class="js-only">Pause</button></div>`;
-const scene = eager => `<figure class="scene"><img class="editor" src="${image(lead.editor.src)}" srcset="${image(lead.editor.small)} 1100w, ${image(lead.editor.src)} 2000w" sizes="(max-width: 760px) 100vw, 1060px" width="2000" height="1250" alt="${esc(lead.editor.alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>
+const scene = `<figure class="scene"><img class="editor" src="${image(lead.editor.src)}" srcset="${image(lead.editor.small)} 1100w, ${image(lead.editor.src)} 2000w" sizes="(max-width: 760px) 100vw, 1060px" width="2000" height="1250" alt="${esc(lead.editor.alt)}" loading="lazy">
     ${player}<figcaption>${esc(lead.caption)}</figcaption></figure>`;
 
 /* ---------- The first portfolio, as a skeleton. It works through CSS alone, like the original ---------- */
@@ -118,23 +99,10 @@ const mock = p => `<div class="demo mock" role="group" aria-label="Skeleton of t
       <p class="hint">${esc(p.mock)}</p></div>`;
 
 /* ---------- Projects: one short row each, which opens for the rest ---------- */
-const attack = `<section class="attack-band" id="attack" aria-labelledby="h-attack">
-    <div class="head"><h4 id="h-attack">${esc(d.attack.title)}</h4><p>${esc(d.attack.intro)}</p></div>
-    <noscript><p>This part needs JavaScript.</p></noscript>
-    <div class="attack js-only" data-attack>
-      <div class="in"><label for="attack-input">Your slide text, as HTML</label><textarea id="attack-input" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
-        <div class="tries" role="group" aria-label="Example attacks">${each([['image', 'Broken image'], ['script', 'Script'], ['link', 'Link'], ['cover', 'Fake notice'], ['svg', 'Drawing'], ['handler', 'Hover trap']], ([k, n]) => `<button type="button" data-try="${k}" aria-pressed="false">${n}</button>`)}</div></div>
-      <div class="cut"><h5>What the sanitiser cuts</h5><p class="code" data-cuts></p><ul data-why aria-live="polite"></ul></div>
-      <div class="out"><div class="outhead"><h5>What the screen shows</h5>
-        <div class="seg" role="radiogroup" aria-labelledby="sanitiser-name"><p class="name" id="sanitiser-name">Sanitiser</p>${each(['On', 'Off'], (v, i) => `<label><input type="radio" name="sanitiser" value="${v}"${i ? '' : ' checked'}><span>${v}</span></label>`)}</div></div>
-        <div class="tv"><div class="glass wall" data-wall></div></div><p class="aside" data-aside aria-live="polite"></p></div>
-    </div>
-    <p class="proof">${esc(d.attack.proof)}</p></section>`;
-
 const project = p => {
   if (p.demo && !demos[p.demo]) throw new Error(`${p.title}: there is no model called ${p.demo}`);
   const links = live(p.links, p.title);
-  const look = p.editor ? scene() : '';
+  const look = p.editor ? scene : '';
   const demo = p.demo ? `<div class="demo ${esc(p.demo)}" data-demo="${esc(p.demo)}" role="group" aria-label="Working model: ${esc(p.title)}">${demos[p.demo]()}
       <p class="hint">${esc(p.demoHint)}</p></div>` : '';
   const alone = !demo && !p.mock && !p.media?.length; // Nothing to sit beside the text, so it takes the full width.
@@ -146,7 +114,7 @@ const project = p => {
       <div class="told">${p.role ? `<p class="role">${esc(p.role)}</p>` : ''}<p>${esc(p.summary)}</p>
         <ul class="points">${each(p.points, x => `<li>${esc(x)}</li>`)}</ul>
         <ul class="chips">${each(p.tags, t => `<li>${esc(t)}</li>`)}</ul>${links.length ? `<p class="go">${each(links, button)}</p>` : ''}${p.note && links.length ? `<p class="note">${esc(p.note)}</p>` : ''}</div>
-      ${look}${each(p.media || [], media)}${demo}${p.mock ? mock(p) : ''}${p.editor ? attack : ''}
+      ${look}${each(p.media || [], media)}${demo}${p.mock ? mock(p) : ''}
     </div>
   </details>`;
 };
@@ -305,45 +273,6 @@ const home = `<section class="hero" id="home">
 </section>
 `;
 
-/* ---------- Case study ---------- */
-const checks = app.tests.groups.reduce((n, g) => n + g[1], 0);
-const study = `<section class="study-top"><div class="band">
-  <h1>${esc(app.headline)}</h1>
-  <div class="split"><p class="big">${esc(app.summary)}</p>
-  <dl>${each(app.facts, ([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`)}</dl></div>
-  <p class="go"><a class="btn" href="${esc(app.repo)}" target="_blank" rel="noopener noreferrer">Source code</a><a class="btn quiet" href="index.html#attack">Attack the sanitiser</a></p>
-  ${scene(true)}
-</div></section>
-
-<section class="band" id="path" aria-labelledby="h-path">
-  <div class="head"><h2 id="h-path">${esc(app.path.title)}</h2><p>${esc(app.path.intro)}</p></div>
-  <noscript><p class="note">The model needs JavaScript. The steps below still describe the app.</p></noscript>
-  <div class="rig" data-demo="wall">${demos.wall()}</div>
-</section>
-
-<section class="band" id="conflict" aria-labelledby="h-conflict">
-  <div class="head"><h2 id="h-conflict">${esc(app.conflict.title)}</h2><p>${esc(app.conflict.intro)}</p></div>
-  <div class="demo conflict" data-demo="conflict">${demos.conflict()}</div>
-</section>
-
-<section class="band" id="security" aria-labelledby="h-threats">
-  <div class="head"><h2 id="h-threats">${esc(app.threats.title)}</h2></div>
-  <dl class="threats">${each(app.threats.items, ([t, x, f]) => `<div><dt>${esc(t)}</dt><dd>${esc(x)} <span class="src">${file(f)}</span></dd></div>`)}</dl>
-</section>
-
-<section class="attack-band" id="tests" aria-labelledby="h-tests"><div class="band">
-  <div class="head"><h2 id="h-tests">${esc(app.tests.title.replace('{n}', checks))}</h2><p>${esc(app.tests.intro)}</p></div>
-  <ul class="checks">${each(app.tests.groups, ([g, n]) => `<li><b>${esc(g)}</b><span>${n}</span><i aria-hidden="true">${'<s></s>'.repeat(n)}</i></li>`)}</ul>
-</div></section>
-
-<section class="band origin" id="origin" aria-labelledby="h-origin">
-  <div><h2 id="h-origin">${esc(app.origin.title)}</h2>${each(app.origin.text, t => `<p>${esc(t)}</p>`)}<p class="limit">${esc(app.origin.limit)}</p></div>
-  <figure><video src="media/vid/morson_demo.mp4" controls muted playsinline preload="none" poster="media/img/morson-poster.webp" width="1280" height="772" aria-label="Screen recording of an earlier version cycling through slides of charts and key figures."></video></figure>
-</section>
-
-<section class="contact" aria-labelledby="h-next"><div class="band"><h2 id="h-next">${esc(d.contact.title)}</h2><p>${esc(d.contact.intro)}</p><p class="go">${reach}<a class="btn quiet" href="index.html#projects">More projects</a></p></div></section>
-`;
-
 // The page for a wrong address: a wall screen with nothing on it, and ways back to the first projects and the security work.
 const ways = [...d.projects.items.slice(0, 3).map(p => [p.id, p.title, p.id]), [d.security.id, d.security.title, 'penetration-testing']];
 const lost = `<section class="band lost">
@@ -357,8 +286,6 @@ const lost = `<section class="band lost">
 const out = {
   'index.html': page({ title: meta.siteName, description: meta.siteDescription, body: home, under: true, scripts: ['sanitizer', 'demos', 'audit'],
     nav: [['Projects', '#projects'], ['Security', `#${d.security.id}`], ['Timeline', '#experience'], ['Skills', '#skills'], ['Contact', '#contact']] }),
-  'morson-dashboard.html': page({ title: `${app.title} case study, ${name}`, description: app.description, path: 'morson-dashboard.html', body: study, scripts: ['sanitizer', 'demos'],
-    nav: [['Model', '#path'], ['Security', '#security'], ['Tests', '#tests']] }),
   // Served from any address, so its links start at the site root.
   '404.html': page({ title: `Page not found, ${name}`, description: 'This page does not exist.', path: '404.html', at: '/', noindex: true, nav: [['Projects', '/index.html#projects'], ['Contact', '/index.html#contact']],
     body: lost })

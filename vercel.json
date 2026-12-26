@@ -1,6 +1,9 @@
 {
   "cleanUrls": false,
-  "redirects": [{ "source": "/hack-camp.html", "destination": "/morson-dashboard.html", "permanent": true }],
+  "redirects": [
+    { "source": "/hack-camp.html", "destination": "/index.html#morson-dashboard", "permanent": true },
+    { "source": "/morson-dashboard.html", "destination": "/index.html#morson-dashboard", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

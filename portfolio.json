@@ -150,10 +150,6 @@
         ],
         "links": [
           {
-            "name": "Read the case study",
-            "url": "morson-dashboard.html"
-          },
-          {
             "name": "Source code",
             "url": "https://github.com/asif-cs/morson-dashboard"
           }
@@ -182,7 +178,10 @@
             "alt": "A welcome message: Good morning"
           }
         ],
-        "caption": "The real app, running on sample data."
+        "caption": "The real app, running on sample data.",
+        "note": "Designed for an office’s local network: its screens need no login, so it shouldn’t go on the public internet as it is.",
+        "demo": "attack",
+        "demoHint": "The app cleans every slide before a screen shows it. This is a JavaScript port of its PHP code, and both gave the same result on 5,000 random slides. Nothing you type here can run."
       },
       {
         "id": "portfolio-v1",
@@ -611,11 +610,6 @@
   "contact": {
     "title": "Let’s talk",
     "intro": "I’m open to roles, new projects and ideas. LinkedIn is the best place to reach me."
-  },
-  "attack": {
-    "title": "Try to get a script onto the screen",
-    "intro": "Anyone in the building can see these slides, so Morson Dashboard cleans everything before showing it. This is a JavaScript port of its PHP sanitiser. Attack it, then switch it off to see what it stopped.",
-    "proof": "I ran this port and the PHP original on 5,000 random slides. Both gave the same result every time."
   },
   "audit": {
     "title": "Ask your browser to break this page",

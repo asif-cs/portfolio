@@ -8,14 +8,13 @@ I'm a computer science and cybersecurity graduate with a First from the Universi
 
 ## What's on the site
 
-- **Projects you can try.** Several have a small working model on the page. You can plan a network, run an SQL injection against a sample database, or change a piece of digital evidence and see how that's detected.
-- **A case study** of [Morson Dashboard](https://github.com/asif-cs/morson-dashboard), a slide builder and player for office screens. It includes a panel where you can attack the code that cleans the slides.
+- **Projects you can try.** Most have a small working model on the page. You can attack an office screen and see how [Morson Dashboard](https://github.com/asif-cs/morson-dashboard) stops it, plan a network, or run an SQL injection against a sample database.
 - **A security check you can run yourself.** A button asks your browser to break the site's own security policy, then reports what happened.
 - **A timeline, my skills** and where I used each one, and a two-page CV.
 
 ## How it works
 
-- **Content is kept apart from code.** The text is in two JSON files. [`build.mjs`](build.mjs) turns them into finished HTML pages, so the text is there before any JavaScript runs.
+- **Content is kept apart from code.** The text is in [`portfolio.json`](portfolio.json). [`build.mjs`](build.mjs) turns it into finished HTML pages, so the text is there before any JavaScript runs.
 - **The security policy is strict.** Pages load only the site's own files, inline scripts are blocked, and Trusted Types lets only [`js/sanitizer.js`](js/sanitizer.js) turn text into HTML.
 - **The CV is the same page.** The PDF is the home page's print layout, so the site and the CV share the same content.
 - **It adapts to the visitor.** There are dark and light themes and layouts from small phones to large monitors, and it respects the reduced-motion setting. The content can be read without JavaScript, though the models need it.
@@ -27,7 +26,7 @@ You need [Node.js](https://nodejs.org) (I use version 24) to build the pages, an
 ```sh
 git clone https://github.com/asif-cs/portfolio.git
 cd portfolio
-node build.mjs                 # turns the JSON files into the HTML pages
+node build.mjs                 # turns portfolio.json into the HTML pages
 python3 -m http.server 8000    # then open http://localhost:8000
 ```
 
@@ -51,9 +50,8 @@ The sanitiser is a JavaScript port of Morson Dashboard's PHP. This test puts 5,0
 
 | Path | What it holds |
 | --- | --- |
-| `portfolio.json` | The home page's content, and the CV's |
-| `morson-dashboard.json` | The case study's content |
-| `build.mjs` | Turns both into `index.html`, `morson-dashboard.html` and `404.html` |
+| `portfolio.json` | All the text on the home page and in the CV |
+| `build.mjs` | Builds the web pages, `index.html` and `404.html`, from `portfolio.json` |
 | `css/style.css` | All the styles, including both themes and the CV's print layout |
 | `js/` | The theme switch, the working models, the sanitiser and the security check |
 | `tests/` | The two tests above |

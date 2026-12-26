@@ -206,98 +206,44 @@
       plan();
     },
 
-    /* Morson Dashboard: a save must name the revision it started from. */
-    conflict(box) {
-      const store = { text: 'Fire drill at 11:00', rev: 4 };
-      const shown = box.querySelector('[data-stored]'), rev = box.querySelector('[data-rev]');
-      const sync = () => { shown.textContent = store.text; rev.textContent = `Revision ${store.rev}`; };
-      for (const desk of box.querySelectorAll('[data-desk]')) {
-        const input = desk.querySelector('input'), save = desk.querySelector('[data-save]'), ask = desk.querySelector('[data-ask]'), say = desk.querySelector('[data-say]');
-        let opened = store.rev;
-        const settle = text => { ask.hidden = true; save.hidden = false; say.textContent = text; say.className = ''; };
-        const write = () => { store.text = input.value; opened = ++store.rev; sync(); settle(`Saved as revision ${opened}`); };
-        save.addEventListener('click', () => {
-          if (opened === store.rev) return write();
-          say.textContent = `Refused. You opened revision ${opened}, and it is now ${store.rev}.`;
-          say.className = 'no';
-          ask.hidden = false; save.hidden = true;
-          ask.querySelector('button').focus();
-        });
-        desk.querySelector('[data-mine]').addEventListener('click', () => { write(); save.focus(); });
-        desk.querySelector('[data-theirs]').addEventListener('click', () => { input.value = store.text; opened = store.rev; settle(`Loaded revision ${opened}`); save.focus(); });
-        settle(`Opened revision ${opened}`);
-      }
-      sync();
-    },
-
-    /* Morson Dashboard from end to end: edit, clean, store, fill, play. The wall only ever knows what its last check told it. */
-    wall(box) {
-      const $ = s => box.querySelector(s);
-      const heading = $('[data-heading]'), figure = $('[data-figure]'), say = $('[data-say]'), status = $('[data-status]'), screen = $('[data-wall]');
-      const on = { api: true, server: true };
-      const source = { visitors: { today: 412 } };
-      let seenByServer = structuredClone(source), record = null, playing = '';
-
-      // As in JsonApi.php: {a.b} looks a value up, and {a.b:2} gives it two decimals.
-      const lookup = (data, path) => path.split('.').reduce((at, k) => (at && typeof at === 'object' && Object.hasOwn(at, k) ? at[k] : undefined), data);
-      const format = (template, data) => {
-        let filled = !template.includes('{');
-        const text = template.replace(/\{([^{}]+?)(?::(\d))?\}/g, (_, path, places) => {
-          let v = lookup(data, path);
-          if (v == null || typeof v === 'object') return '';
-          filled = true;
-          return places == null ? String(v) : v.toLocaleString('en-GB', { minimumFractionDigits: +places, maximumFractionDigits: +places });
-        });
-        return filled ? text.replace(/\s+/g, ' ').trim() : '';
-      };
-      const pulse = part => { part.classList.remove('sent'); void part.offsetWidth; part.classList.add('sent'); };
-
-      const showCuts = () => $('[data-cuts]').replaceChildren(...markCuts(cleanHtml(heading.value).pieces));
-      const showServer = () => {
-        const text = el('div');
-        text.append(record.heading.cloneNode(true));
-        $('[data-record]').replaceChildren(el('b', `Revision ${record.rev}`), el('span', text.innerHTML), el('span', record.figure));
-        $('[data-api]').textContent = on.api ? JSON.stringify(source) : `No answer. Keeping ${JSON.stringify(seenByServer.visitors)}`;
-      };
-      // A figure that can't be filled keeps the last value it had.
-      const fill = () => { if (on.api) seenByServer = structuredClone(source); record.shown = format(record.figure, seenByServer) || record.shown; };
-      const save = () => {
-        if (!on.server) { say.textContent = 'Not saved. The server can’t be reached, so your changes stay here.'; say.className = 'no'; return; }
-        record = { heading: cleanHtml(heading.value).result, figure: figure.value.trim(), rev: (record?.rev ?? 6) + 1, shown: record?.shown ?? '' };
-        fill(); showServer();
-        say.textContent = `Saved as revision ${record.rev}`; say.className = '';
-      };
-      const check = () => {
-        if (!on.server) { status.textContent = `No answer from the server. Still playing revision ${playing.split(' ')[0]}.`; return; }
-        fill();
-        const next = `${record.rev} ${record.shown}`;
-        if (next !== playing) {
-          const text = el('div');
-          text.append(record.heading.cloneNode(true));
-          screen.replaceChildren(text, el('strong', record.shown));
-          if (playing) pulse($('.wallside'));
-          playing = next;
+    /* Morson Dashboard: every slide is cleaned before a screen shows it. With that switched off, `drawn` is a picture of what the attack would do. Nothing here runs it. */
+    attack(box) {
+      const attacks = {
+        image: {
+          html: '<p>Welcome, visitors</p><img src="x" onerror="alert(\'This screen is mine now\')">',
+          drawn: () => { const n = el('div', null, 'dialog'); n.append(el('p', 'This screen is mine now'), el('span', 'OK')); return [el('p', 'Welcome, visitors'), n]; },
+          effect: 'The picture is missing on purpose. When it fails to load, the attacker’s code runs.'
+        },
+        script: {
+          html: '<b>Lunch is at 12</b><script>location = "https://evil.example"</script>',
+          drawn: () => { const n = el('div', null, 'page'); n.append(el('span', 'evil.example'), el('p', 'Any page the attacker likes')); return [n]; },
+          effect: 'The screen leaves the slideshow and opens the attacker’s site.'
+        },
+        cover: {
+          html: '<div style="position:fixed; inset:0; background:url(//evil.example/red.png)">Pay your invoice here</div>',
+          drawn: () => [el('div', 'Pay your invoice here', 'cover')],
+          effect: 'No code needed. The styles stretch a fake notice over the whole screen.'
         }
-        status.textContent = `Playing revision ${record.rev}`;
       };
-
-      $('[data-save]').addEventListener('click', () => { save(); if (on.server) pulse($('.bench')); });
-      heading.addEventListener('input', () => { showCuts(); say.textContent = 'Not saved yet'; say.className = ''; });
-      figure.addEventListener('input', () => { say.textContent = 'Not saved yet'; say.className = ''; });
-      $('[data-visitor]').addEventListener('click', () => { source.visitors.today++; showServer(); });
-      for (const b of box.querySelectorAll('[data-power]')) b.addEventListener('click', () => {
-        const key = b.dataset.power;
-        on[key] = !on[key];
-        b.setAttribute('aria-pressed', on[key]);
-        b.querySelector('span').textContent = on[key] ? 'on' : 'off';
-        box.classList.toggle(`no-${key}`, !on[key]);
-        showServer();
+      const input = box.querySelector('textarea'), wall = box.querySelector('[data-wall]'), verdict = box.querySelector('[data-verdict]');
+      const paint = () => {
+        const { result, cut } = cleanHtml(input.value), off = box.querySelector('[value=Off]').checked;
+        const known = Object.values(attacks).find(a => a.html === input.value);
+        wall.replaceChildren(...(!off ? [result] : known ? known.drawn() : [el('pre', input.value)]));
+        wall.classList.toggle('blank', !wall.textContent.trim());
+        box.classList.toggle('off', off);
+        verdict.textContent = !off ? cut ? 'Blocked. Only the safe parts reached the screen.' : 'Safe. There was nothing to remove.'
+          : known ? `${known.effect} (Drawn here, not run.)` : 'A real screen would run this as it stands. This page won’t, so here it is as text.';
+        for (const b of box.querySelectorAll('[data-try]')) b.setAttribute('aria-pressed', attacks[b.dataset.try].html === input.value);
+      };
+      box.addEventListener('click', e => {
+        const key = e.target.closest('[data-try]')?.dataset.try;
+        if (key) { input.value = attacks[key].html; paint(); }
       });
-      showCuts(); save(); check();
-      say.textContent = 'Saved as revision 7';
-      let timer;
-      const watch = new IntersectionObserver(([e]) => { clearInterval(timer); if (e.isIntersecting) timer = setInterval(check, 3000); });
-      watch.observe(box);
+      box.addEventListener('change', paint);
+      input.addEventListener('input', paint);
+      input.value = attacks.image.html;
+      paint();
     }
   };
 

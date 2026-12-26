@@ -9,7 +9,7 @@ let passed = 0;
 const check = (ok, what) => { if (ok) passed++; else failures.push(what); };
 
 /* ---------- Files ---------- */
-const pages = ['index.html', 'morson-dashboard.html', '404.html'];
+const pages = ['index.html', '404.html'];
 const html = Object.fromEntries(pages.map(p => [p, read(p)]));
 const unescape = s => s.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n)).replace(/&amp;/g, '&');
 const ids = p => [...html[p].matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
@@ -93,8 +93,8 @@ const inPage = async width => {
     const skill = [...document.querySelectorAll('.used a')].find(a => $(a.hash).matches('.project:not([open])'));
     skill.click();
     ok($(skill.hash).open, 'a skill link did not open its project');
-    location.hash = '#attack';
-    ok(await until(() => boxes.filter(b => b.open).map(b => b.id).join() === 'morson-dashboard'), 'a link to the attack panel did not open Morson Dashboard alone');
+    location.hash = '#morson-dashboard';
+    ok(await until(() => boxes.filter(b => b.open).map(b => b.id).join() === 'morson-dashboard'), 'the address of a project did not open that project alone');
     dispatchEvent(new Event('beforeprint'));
     ok(boxes.every(b => b.open), 'a project is closed in print');
     dispatchEvent(new Event('afterprint'));
@@ -117,16 +117,17 @@ const inPage = async width => {
     ok(boxes.every(b => !b.open), 'an open project did not close');
     // The models need their projects open, and only printing opens them all.
     dispatchEvent(new Event('beforeprint'));
-    const wall = $('[data-attack] [data-wall]'), tries = [...document.querySelectorAll('[data-try]')];
+    const wall = $('[data-demo=attack] [data-wall]'), tries = [...document.querySelectorAll('[data-try]')];
     for (const b of tries) {
       b.click();
       ok(b.getAttribute('aria-pressed') === 'true', `${b.textContent}: example not selected`);
       ok(![...wall.querySelectorAll('*')].some(n => /^(script|img|svg|a)$/i.test(n.localName) || [...n.attributes].some(a => /^on|^href$/.test(a.name)) || n.style.position || n.style.backgroundImage), `${b.textContent}: something unsafe reached the wall`);
     }
-    $('[name=sanitiser][value=Off]').click();
-    for (const b of tries) { b.click(); ok(/not run/.test($('[data-aside]').textContent) && wall.childElementCount, `${b.textContent}: no picture of the attack`); }
+    ok(/^Blocked/.test($('[data-demo=attack] [data-verdict]').textContent), 'Morson Dashboard: an attack was not reported as blocked');
+    $('[name=protection][value=Off]').click();
+    for (const b of tries) { b.click(); ok(/not run/.test($('[data-demo=attack] [data-verdict]').textContent) && wall.childElementCount, `${b.textContent}: no picture of the attack`); }
     type($('#attack-input'), '<img src=x onerror=alert(1)>mine');
-    ok(!wall.querySelector('img') && wall.textContent.includes('onerror'), 'with the sanitiser off, typed HTML was not shown as text');
+    ok(!wall.querySelector('img') && wall.textContent.includes('onerror'), 'with the protection off, typed HTML was not shown as text');
 
     $('[data-run]').click();
     ok(await until(() => /of 5 blocked/.test($('[data-tally]').textContent), 12000), 'the policy test did not finish');
@@ -171,37 +172,13 @@ const inPage = async width => {
     $('#theme').click();
     ok($('#theme').getAttribute('aria-pressed') !== theme, 'the theme button does nothing');
     ok(sizes() === before, 'the opening screen has different sizes in the light and dark themes');
-  } else {
-    const box = $('[data-demo=wall]'), wall = box.querySelector('[data-wall]'), status = box.querySelector('[data-status]'), press = s => box.querySelector(s).click();
-    const shows = text => until(() => wall.textContent.includes(text));
-    box.scrollIntoView();
-    ok(wall.textContent.includes('412 signed in') && !wall.querySelector('img, [onclick]'), 'model: the first slide is wrong or unsafe');
-    press('[data-visitor]');
-    ok(await shows('413 signed in'), 'model: a new visitor did not reach the wall');
-    press('[data-power=api]'); press('[data-visitor]');
-    await wait(3300);
-    ok(wall.textContent.includes('413 signed in'), 'model: the last value was lost when the API went down');
-    press('[data-power=api]');
-    ok(await shows('414 signed in'), 'model: the wall did not catch up when the API came back');
-    press('[data-power=server]');
-    type(box.querySelector('[data-heading]'), 'Changed'); press('[data-save]');
-    ok(/Not saved/.test(box.querySelector('[data-say]').textContent), 'model: saved without a server');
-    ok(await until(() => /Still playing revision 7/.test(status.textContent)) && !wall.textContent.includes('Changed'), 'model: the wall did not play on without the server');
-    press('[data-power=server]'); press('[data-save]');
-    ok(await shows('Changed') && /revision 8/.test(status.textContent), 'model: the edit did not arrive once the server was back');
-
-    const [a, b] = document.querySelectorAll('[data-desk]');
-    a.querySelector('[data-save]').click(); b.querySelector('[data-save]').click();
-    ok(/Refused/.test(b.querySelector('[data-say]').textContent), 'conflict: an outdated save was accepted');
-    b.querySelector('[data-theirs]').click();
-    ok(b.querySelector('input').value === a.querySelector('input').value, 'conflict: their version did not load');
   }
   await fetch('/result', { method: 'POST', body: JSON.stringify(results) }).catch(() => {});
 };
 
 // The test script reports over the network, which the real policy forbids, so only that one permission is added.
 const instrumented = p => html[p].replace("script-src 'self'", "script-src 'self'; connect-src 'self'").replace('</head>', '<script src="/in-page.js" defer></script></head>');
-await Promise.all(['index.html', 'morson-dashboard.html'].flatMap(p => [1440, 390].map(async width => {
+await Promise.all(pages.flatMap(p => [1440, 390].map(async width => {
   try {
     const results = await ask('frame', {
       // Chrome's window can't be narrower than 500px, so the page is shown in a frame of the right width.
