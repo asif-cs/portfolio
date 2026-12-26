@@ -55,10 +55,10 @@ The sanitiser is a JavaScript port of Morson Dashboard's PHP. This test puts 5,0
 | `css/style.css` | All the styles, including both themes and the CV's print layout |
 | `js/` | The theme switch, the working models, the sanitiser and the security check |
 | `tests/` | The two tests above |
-| `vercel.json` | Security headers for hosting on Vercel |
+| `vercel.json` | Settings for hosting on Vercel: security headers, redirects from old addresses, and font caching |
 | [`docs/editing.md`](docs/editing.md) | How to change the content, replace the photo and publish |
 
-Don't edit the HTML files directly, because the next build replaces them.
+Don't edit `index.html` or `404.html` yourself. Running `node build.mjs` writes them again from scratch, so your changes would be lost. Edit `portfolio.json` instead.
 
 ## Credits
 
