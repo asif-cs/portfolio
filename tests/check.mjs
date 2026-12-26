@@ -61,11 +61,23 @@ const inPage = async width => {
   ok(innerWidth === width, `the page is ${innerWidth}px wide, so this run proves nothing`);
   ok(document.documentElement.scrollWidth <= innerWidth, 'the page scrolls sideways');
   ok([...document.querySelectorAll('[data-demo]')].every(d => !d.hidden), 'a working model failed to start');
+  const up = $('.up'), upShown = () => getComputedStyle(up).visibility === 'visible' && getComputedStyle(up).opacity === '1', far = document.documentElement.scrollHeight - innerHeight;
+  ok(!upShown(), 'the back to top button shows at the top');
+  if (far > innerHeight) {
+    scrollTo({ top: far, behavior: 'instant' });
+    ok(await until(upShown), 'the back to top button does not appear further down');
+    const u = up.getBoundingClientRect(), text = document.createRange();
+    ok(u.width >= 44 && u.height >= 44 && u.right <= innerWidth && u.bottom <= innerHeight, 'the back to top button is too small, or off the screen');
+    text.selectNodeContents($('footer .band'));
+    ok([...text.getClientRects()].every(r => r.right <= u.left || r.bottom <= u.top || r.left >= u.right || r.top >= u.bottom), 'the back to top button covers the footer');
+    up.click();
+    ok(await until(() => scrollY === 0 && !upShown()), 'the back to top button did not go to the top and hide');
+  }
   if (home) {
     const boxes = [...document.querySelectorAll('.project')];
     if (innerWidth > 600) {
       const small = () => getComputedStyle($('.top .home')).visibility === 'visible';
-      ok(!small(), 'the name shows twice on the opening screen');
+      ok(await until(() => !small()), 'the name shows twice on the opening screen');
       $('#projects').scrollIntoView({ behavior: 'instant' });
       ok(await until(small), 'the name is missing from the bar further down');
       scrollTo({ top: 0, behavior: 'instant' });

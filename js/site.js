@@ -55,6 +55,11 @@
   const big = $('.over') && $('.hero h1');
   if (big) new IntersectionObserver(([e]) => $('.top').classList.toggle('over', e.isIntersecting), { rootMargin: '-72px 0px 0px' }).observe(big);
 
+  /* The way back up appears a screen down. It is a plain link to #top, so the browser does the scrolling. */
+  const up = $('.up'), rise = () => up.classList.toggle('shown', scrollY > innerHeight);
+  addEventListener('scroll', rise, { passive: true });
+  rise();
+
   /* A link to a project, or to something inside one, opens it first. */
   const reveal = (hash, link) => {
     const target = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));

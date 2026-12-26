@@ -225,7 +225,7 @@ ${base && !noindex ? `<meta property="og:url" content="${esc(base + path)}">\n<l
 <link rel="stylesheet" href="${at}css/style.css">
 <script src="${at}js/theme.js"></script>
 ${each(['site', ...scripts], f => `<script src="${at}js/${f}.js" defer></script>\n`)}${path ? '' : `<script type="application/ld+json">${JSON.stringify(person).replace(/</g, '\\u003c')}</script>\n`}</head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top${under ? ' over' : ''}">
   <a class="home" href="${under ? '#home' : `${at || './'}index.html`}">${esc(me.firstName)}<span> ${esc(me.lastName)}</span></a>
@@ -236,6 +236,7 @@ ${each(['site', ...scripts], f => `<script src="${at}js/${f}.js" defer></script>
 ${body}</main>
 <footer><div class="band"><p>© ${today.getFullYear()} ${esc(name)}. Updated ${updated}.</p>
 <p>No cookies, no trackers, and nothing loaded from other sites. A content security policy enforces it.</p></div></footer>
+<a class="up js-only" href="#top" aria-label="Back to the top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
 </body>
 </html>
 `;
