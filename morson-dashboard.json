@@ -6,8 +6,8 @@
   "repo": "https://github.com/asif-cs/morson-dashboard",
   "facts": [
     [
-      "Started",
-      "2022, as a university project for Morson Group"
+      "First built",
+      "December 2022 to January 2023, as a university project for Morson Group"
     ],
     [
       "First team",
@@ -156,6 +156,6 @@
       "The first version was an editable slideshow with live data. I led a team of five through three sprints and four client demonstrations between December 2022 and January 2023.",
       "The recording shows an earlier version playing sample slides."
     ],
-    "limit": "One limit to know about: slideshow links need no login, so anyone who can reach the address can watch. Hidden and scheduled slides are never sent to them."
+    "limit": "It was designed to run on an office’s local network, so the slideshow needs no login: anyone on that network can watch. The app doesn’t check this itself, so it shouldn’t be put on the public internet as it is. Hidden and scheduled slides are never sent to screens."
   }
 }

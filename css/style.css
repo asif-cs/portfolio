@@ -103,8 +103,8 @@ main > :first-child:not(.hero) { padding-top: 72px; }
 .hero img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 0; }
 .hero::after { content: ""; position: absolute; inset: 0 0 -1px; background: linear-gradient(0deg, #10110f 1%, #10110f00 36%), linear-gradient(80deg, #10110fe6, #10110f96 36%, #10110f00 64%); }
 .plate { position: relative; z-index: 1; width: 100%; max-width: calc(var(--wide) + 2 * var(--pad)); margin-inline: auto; padding: 0 var(--pad) clamp(28px, 5vw, 64px); }
-.hero h1 { max-width: 4.6em; font-size: clamp(3.2rem, 9.4vw, 8.6rem); line-height: .98; letter-spacing: -.03em; margin-left: -.04em; }
-.lede { font-size: clamp(1.15rem, 1.6vw, 1.4rem); line-height: 1.4; max-width: min(31em, 47vw); margin: clamp(20px, 2.4vw, 34px) 0 clamp(20px, 2vw, 28px); }
+.hero h1 { max-width: 4.6em; font-size: clamp(3.2rem, 8vw, 7.6rem); line-height: .98; letter-spacing: -.03em; margin-left: -.04em; }
+.lede { font-size: clamp(1.15rem, 1.6vw, 1.4rem); line-height: 1.4; max-width: min(27em, 37vw); margin: clamp(20px, 2.4vw, 34px) 0 clamp(20px, 2vw, 28px); }
 
 .about { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px clamp(32px, 6vw, 96px); padding-top: clamp(40px, 5vw, 72px); }
 .about p { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.4; font-weight: 500; letter-spacing: -.012em; }
@@ -550,7 +550,6 @@ main > .lost:first-child { padding-top: clamp(112px, 9.5vw, 170px); }
   .audit i { grid-column: 1; grid-row: auto; justify-self: start; text-align: left; }
   .checks li { grid-template-columns: minmax(0, 1fr) auto; }
   .checks i { grid-column: 1 / -1; }
-  .lede { max-width: 43vw; }
   .rig { grid-template: "bench" "server" "wall" / minmax(0, 1fr); }
   .rig .server { grid-template-columns: minmax(0, 1fr); }
   .rig .server > div + div:not(.acts) { border: 0; border-top: 1px solid var(--line); }
@@ -601,7 +600,7 @@ main > .lost:first-child { padding-top: clamp(112px, 9.5vw, 170px); }
 @media (max-width: 319px) { .top nav a { padding: 0 3px; font-size: .78rem; } #theme { width: 40px; padding: 10px; } }
 /* The light theme swaps the hero's shade for a pale mist. ::after is the mist, with a gap in the shape of the person (portrait-mask),
    so it only ever softens the background. ::before fades the bottom of the whole photo into the page, and must stay below the face.
-   The text is dark, so on wide screens it is kept narrow enough to stay off the dark jacket. */
+   Only colours and shading change here. The text is the same size in both themes, kept narrow enough to stay off the dark jacket. */
 @media screen {
   [data-theme=light] .hero { --ink: #171815; --bg: #f0f0ec; --accent: #2247d8; --on-accent: #fff; }
   [data-theme=light] .hero::before { content: ""; position: absolute; z-index: 1; inset: 0 0 -1px; background: linear-gradient(0deg, #f0f0ec 1%, #f0f0ec99 7%, #f0f0ec4d 14%, #f0f0ec1a 21%, #f0f0ec00 28%); }
@@ -615,14 +614,13 @@ main > .lost:first-child { padding-top: clamp(112px, 9.5vw, 170px); }
 @media screen and (min-width: 601px) and (max-width: 1200px) { [data-theme=light] .hero .btn.quiet { background: #deded9; } }
 @media screen and (min-width: 601px) and (max-width: 626px) { [data-theme=light] .hero::after { --at: 55% 0; } } /* the photo is wider than the screen here, so it is cropped */
 @media screen and (min-width: 601px) and (max-width: 767px) { [data-theme=light] .hero::before { background: linear-gradient(0deg, #f0f0ec 1%, #f0f0ec99 7%, #f0f0ec4d 14%, #f0f0ec1a 21%, #f0f0ec00 28%), radial-gradient(75% 52% at 0 82%, #f0f0ece6, #f0f0ece0 45%, #f0f0ecb3 65%, #f0f0ec4d 82%, #f0f0ec00); } }
-@media screen and (min-width: 601px) { [data-theme=light] .hero h1 { font-size: clamp(3.2rem, 8vw, 7.6rem); } [data-theme=light] .lede { max-width: min(27em, 37vw); } }
-@media screen and (min-width: 601px) and (max-width: 680px) { [data-theme=light] .hero h1 { font-size: 2.8rem; } }
 @media screen and (max-width: 600px) {
   [data-theme=light] .hero::before { background: linear-gradient(#f0f0ec00 calc(var(--photo) * .68), #f0f0ec26 calc(var(--photo) * .77), #f0f0ec80 calc(var(--photo) * .86), #f0f0ecd9 calc(var(--photo) * .95), #f0f0ec calc(var(--photo) * 1.05)); }
   [data-theme=light] .hero::after { inset: 0 0 auto; height: calc(var(--photo) + 48px); background: linear-gradient(#f0f0ec00 25%, #f0f0ec33 45%, #f0f0ec8c 64%, #f0f0ecd9 80%, #f0f0ec);
     -webkit-mask: url(../media/img/portrait-mask-phone.webp) 55% 0 / cover no-repeat, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
     mask: url(../media/img/portrait-mask-phone.webp) 55% 0 / cover no-repeat exclude, linear-gradient(#000 0 0); }
 }
+@media (min-width: 601px) and (max-width: 680px) { .hero h1 { font-size: 2.8rem; } }
 /* A phone on its side: everything in the opening view, and no bar taking up the height. */
 @media (max-height: 520px) and (min-width: 601px) {
   .top { position: relative; top: 0; }

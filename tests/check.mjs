@@ -166,9 +166,11 @@ const inPage = async width => {
     ok(await until(() => Math.abs($('.menu').getBoundingClientRect().left - $('.site').getBoundingClientRect().left) < 1 && getComputedStyle($('.menu')).visibility === 'visible'), 'Skeleton: the menu did not slide in');
     $('[name=screen][value=Laptop]').click();
     ok(await until(() => width() > .99), 'Skeleton: the laptop layout is not full width');
-    const theme = $('#theme').getAttribute('aria-pressed');
+    const theme = $('#theme').getAttribute('aria-pressed'), sizes = () => [...document.querySelectorAll('.hero h1, .lede, .hero .btn')].map(n => { const b = n.getBoundingClientRect(); return [n.offsetLeft, n.offsetTop, b.width, b.height, getComputedStyle(n).fontSize].join(' '); }).join();
+    const before = sizes();
     $('#theme').click();
     ok($('#theme').getAttribute('aria-pressed') !== theme, 'the theme button does nothing');
+    ok(sizes() === before, 'the opening screen has different sizes in the light and dark themes');
   } else {
     const box = $('[data-demo=wall]'), wall = box.querySelector('[data-wall]'), status = box.querySelector('[data-status]'), press = s => box.querySelector(s).click();
     const shows = text => until(() => wall.textContent.includes(text));

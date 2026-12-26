@@ -119,10 +119,10 @@
       {
         "id": "morson-dashboard",
         "title": "Morson Dashboard",
-        "year": "2022",
+        "year": "2023",
         "role": "Scrum Master of the original team",
         "line": "Build slides in the browser. Play them on office screens.",
-        "summary": "A secure communications app from 2022, first built as a university project for Morson Group. I’ve upgraded it throughout the last year.",
+        "summary": "A secure communications app from 2023, first built as a university project for Morson Group. I’ve upgraded it throughout the last year.",
         "points": [
           "Visual slide editor, live data from APIs, and separate slides for each screen.",
           "Hashed passwords, CSRF protection, login throttling, and sanitised content on public screens.",
